@@ -5,14 +5,14 @@
    zero duplicate `(config_key, repeat_id)` keys, zero unexpected errors, and isolated
    `steady_gpu_clock_mhz > 500 MHz`.
 3. Verifies `results/stage4_autotuner_eval.csv` and all 3 Stage 4 vector `.svg` plots exist.
-4. Verifies Hard Rule 6 placeholders (`compute_bahbouh_rue`, `compute_bahbouh_et_slope`) raise
-   `NotImplementedError` rather than fabricating unverified equations.
+4. Verifies `compute_bahbouh_rue` and `compute_bahbouh_et_slope` against Bahbouh & Ahmad (2025).
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -24,11 +24,14 @@ SWEEP_CSV = WORKSPACE_ROOT / "results" / "stage4_sweep.csv"
 EVAL_CSV = WORKSPACE_ROOT / "results" / "stage4_autotuner_eval.csv"
 
 
-def test_bahbouh_formula_placeholders_enforce_hard_rule_6() -> None:
-    with pytest.raises(NotImplementedError):
-        compute_bahbouh_rue()
-    with pytest.raises(NotImplementedError):
-        compute_bahbouh_et_slope()
+def test_bahbouh_formulas_match_the_paper() -> None:
+    eff = np.array([100, 95, 88, 75, 60, 40]) / 100  # points read from Figure 3b, slope printed as -11.94
+    w = np.array([1, 2, 4, 8, 16, 32])
+    assert compute_bahbouh_et_slope(w, eff * w) == pytest.approx(-11.94, abs=0.01)
+    r = compute_bahbouh_rue(100, 1e10, 1e13, 2048, 8192)  # eq. 8 and 9
+    assert r == {"compute": pytest.approx(0.1), "memory": 0.25}
+    with pytest.raises(ValueError):
+        compute_bahbouh_et_slope([2, 4], [1.0, 2.0])
 
 
 def test_autotuner_predictions_complete_and_preregistered() -> None:

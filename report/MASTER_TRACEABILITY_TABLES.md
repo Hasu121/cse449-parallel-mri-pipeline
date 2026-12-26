@@ -1,6 +1,6 @@
 # Master Traceability Tables — CSE 449 Group 14
 
-> Auto-generated strictly from locked local workstation `results/*.csv` and `results/*.json` files on disk (Intel Core i7-13700H 6P+8E/20T, 32 GB RAM, NVIDIA RTX 4060 Laptop 8 GB WDDM, Native Windows 11). Zero Colab/synthetic-probe numbers included.
+> Auto-generated strictly from locked local workstation `results/*.csv` and `results/*.json` files on disk (Intel Core i7-13700H 6P+8E/20T, 32 GB RAM, NVIDIA RTX 4060 Laptop 8 GB WDDM, Native Windows 11). Zero Colab/synthetic-probe numbers included. **Table 6 supersedes** Table 1 for processes beyond N=6, Table 3B for stream overlap, Table 5C for the unseen-image gap, and Table 5D for cascade speed and threshold.
 
 
 ---
@@ -51,18 +51,21 @@
 | IPC `processes` `N=6` `chunk=1` | — | 3,684.87 | Windows spawn IPC |
 | IPC `processes` `N=6` `chunk=8` | — | 5,119.83 | Windows spawn IPC |
 | IPC `processes` `N=6` `chunk=64` | — | 4,478.27 | Windows spawn IPC |
-| Storage `cpp_openmp_e2e` `cold_disk` | — | 1,720.15 | N=1 |
-| Storage `cpp_openmp_e2e` `os_page_cache` | — | 1,838.15 | N=1 |
-| Storage `cpp_openmp_e2e` `ram_cached` | — | 1,910.85 | N=6 |
-| Storage `processes` `cold_disk` | — | 3,834.49 | N=6 |
-| Storage `processes` `os_page_cache` | — | 4,470.05 | N=6 |
-| Storage `processes` `ram_cached` | — | 3,468.62 | N=6 |
-| Storage `serial` `cold_disk` | — | 1,158.30 | N=1 |
-| Storage `serial` `os_page_cache` | — | 1,404.99 | N=1 |
-| Storage `serial` `ram_cached` | — | 1,700.18 | N=1 |
-| Storage `threads` `cold_disk` | — | 2,965.56 | N=6 |
-| Storage `threads` `os_page_cache` | — | 3,962.65 | N=6 |
-| Storage `threads` `ram_cached` | — | 5,935.71 | N=6 |
+| Storage `cpp_openmp_e2e` `N=1` `cold_disk` | — | 622.06 | Storage tier |
+| Storage `cpp_openmp_e2e` `N=1` `os_page_cache` | — | 646.48 | Storage tier |
+| Storage `cpp_openmp_e2e` `N=1` `ram_cached` | — | 692.37 | Storage tier |
+| Storage `cpp_openmp_e2e` `N=6` `cold_disk` | — | 2,836.55 | Storage tier |
+| Storage `cpp_openmp_e2e` `N=6` `os_page_cache` | — | 3,004.46 | Storage tier |
+| Storage `cpp_openmp_e2e` `N=6` `ram_cached` | — | 3,199.52 | Storage tier |
+| Storage `processes` `N=6` `cold_disk` | — | 3,834.49 | Storage tier |
+| Storage `processes` `N=6` `os_page_cache` | — | 4,470.05 | Storage tier |
+| Storage `processes` `N=6` `ram_cached` | — | 3,468.62 | Storage tier |
+| Storage `serial` `N=1` `cold_disk` | — | 1,158.30 | Storage tier |
+| Storage `serial` `N=1` `os_page_cache` | — | 1,404.99 | Storage tier |
+| Storage `serial` `N=1` `ram_cached` | — | 1,700.18 | Storage tier |
+| Storage `threads` `N=6` `cold_disk` | — | 2,965.56 | Storage tier |
+| Storage `threads` `N=6` `os_page_cache` | — | 3,962.65 | Storage tier |
+| Storage `threads` `N=6` `ram_cached` | — | 5,935.71 | Storage tier |
 
 ---
 
@@ -96,12 +99,17 @@
 | Queue `pytorch_dataloader` `K=2` (`N=2`) | 901.07 | 36.62 / 38.67 / 41.52 ms | 3681.6 MB RSS |
 | Queue `pytorch_dataloader` `K=8` (`N=2`) | 912.94 | 32.39 / 38.56 / 42.16 ms | 3705.6 MB RSS |
 | Queue `pytorch_dataloader` `K=16` (`N=2`) | 906.93 | 33.09 / 38.95 / 43.84 ms | 3691.9 MB RSS |
-| Storage `cold_disk` `unpinned` `N=0` | 508.74 | p95=74.76 ms | Idle=44.67% |
-| Storage `cold_disk` `unpinned` `N=1` | 813.87 | p95=45.70 ms | Idle=9.72% |
-| Storage `cold_disk` `unpinned` `N=2` | 867.95 | p95=42.94 ms | Idle=4.96% |
-| Storage `cold_disk` `unpinned` `N=4` | 883.26 | p95=40.34 ms | Idle=4.99% |
-| Storage `os_page_cache` `p_cores_only` `N=2` | 869.52 | p95=40.89 ms | Idle=5.07% |
-| Storage `os_page_cache` `p_cores_only` `N=6` | 877.09 | p95=40.60 ms | Idle=5.00% |
+| Storage `custom_shm_ring` `cold_disk` `unpinned` `N=1` | 851.08 | p95=43.53 ms | Idle=7.06% |
+| Storage `custom_shm_ring` `cold_disk` `unpinned` `N=2` | 847.34 | p95=42.98 ms | Idle=7.83% |
+| Storage `custom_shm_ring` `cold_disk` `unpinned` `N=4` | 860.02 | p95=43.12 ms | Idle=7.65% |
+| Storage `custom_shm_ring` `os_page_cache` `p_cores_only` `N=2` | 861.83 | p95=41.01 ms | Idle=7.21% |
+| Storage `custom_shm_ring` `os_page_cache` `p_cores_only` `N=6` | 850.20 | p95=42.96 ms | Idle=7.51% |
+| Storage `pytorch_dataloader` `cold_disk` `unpinned` `N=1` | 742.60 | p95=49.72 ms | Idle=18.92% |
+| Storage `pytorch_dataloader` `cold_disk` `unpinned` `N=2` | 893.83 | p95=40.07 ms | Idle=2.58% |
+| Storage `pytorch_dataloader` `cold_disk` `unpinned` `N=4` | 906.51 | p95=38.77 ms | Idle=2.46% |
+| Storage `pytorch_dataloader` `os_page_cache` `p_cores_only` `N=2` | 885.69 | p95=40.09 ms | Idle=2.51% |
+| Storage `pytorch_dataloader` `os_page_cache` `p_cores_only` `N=6` | 907.05 | p95=38.72 ms | Idle=2.65% |
+| Storage `sequential` `cold_disk` `unpinned` `N=0` | 508.74 | p95=74.76 ms | Idle=44.67% |
 
 ---
 
@@ -230,3 +238,147 @@
 | 0.95 | 1.74% / 99.29% / 803.9 | 34.05% | 86.46% | +14.92 pp | 446.2 img/s | 1.38x |
 | 0.98 | 2.20% / 99.29% / 794.8 | 42.39% | 89.51% | +17.97 pp | 400.3 img/s | 1.24x |
 | 0.99 | 2.56% / 99.29% / 787.7 | 46.70% | 90.44% | +18.91 pp | 380.0 img/s | 1.17x |
+
+---
+
+## Table 6: Session 8 — Re-tests and Corrections
+- **Source:** `results/stage8_*.csv`. Throughput cells are median (min to max) in img/s.
+
+### 6A. CPU scaling with every worker ready before timing
+| Backend | N | Affinity | Repeats | img/s |
+| :--- | ---: | ---: | ---: | ---: |
+| `processes` | 6 | unpinned | 5 | 4,825.8 (4,657.1 to 5,063.5) |
+| `processes` | 8 | e_cores_only | 5 | 4,037.7 (3,798.0 to 4,079.7) |
+| `processes` | 12 | p_cores_only | 5 | 5,898.4 (5,820.0 to 6,086.0) |
+| `processes` | 12 | unpinned | 5 | 6,609.3 (6,391.7 to 6,760.3) |
+| `processes` | 20 | unpinned | 5 | 7,729.8 (7,550.6 to 8,040.8) |
+| `threads` | 6 | p_cores_only | 5 | 6,441.1 (6,217.1 to 6,693.4) |
+| `threads` | 6 | unpinned | 5 | 6,331.7 (6,225.2 to 6,442.6) |
+| `threads` | 8 | e_cores_only | 5 | 2,824.1 (2,808.4 to 2,904.1) |
+| `threads` | 12 | p_cores_only | 5 | 5,812.4 (5,742.9 to 5,961.6) |
+| `threads` | 12 | unpinned | 5 | 3,938.4 (3,856.9 to 4,106.7) |
+
+### 6B. Transfer overlap, interleaved after a 20 s soak (`ResNet-50`, `B=32`, FP16)
+| Mode | Repeats | img/s | H2D ms | GPU ms |
+| :--- | ---: | ---: | ---: | ---: |
+| `blocking_pageable` | 12 | 967.4 (956.6 to 970.6) | 1.94 | 31.09 |
+| `dual_stream_overlap` | 12 | 1,027.9 (1,009.8 to 1,028.5) | 1.57 | 31.10 |
+| `pinned_default_stream` | 12 | 982.1 (963.2 to 983.7) | 1.62 | 30.95 |
+
+### 6C. Auto-Tuner on the CPU-heavy denoising workload (`B=32`)
+| Level | Model | Tuner N* | Best N | Tuner loss | Fixed N=1 loss | N=1 | N=2 | N=4 | N=6 | N=8 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| denoise_heavy | `resnet50` | 12 | 8 | could not run | 78.0% | 68.93 | 126.33 | 239.35 | 286.51 | 313.10 |
+| denoise_heavy | `unet2d` | 4 | 6 | 1.1% | 65.0% | 68.85 | 127.38 | 194.63 | 196.85 | 184.79 |
+| denoise_heavy | `vit_b_16` | 8 | 8 | 0.0% | 78.3% | 68.69 | 125.88 | 235.17 | 296.67 | 317.12 |
+| denoise_light | `resnet50` | 12 | 8 | could not run | 80.3% | 139.92 | 259.97 | 494.34 | 576.67 | 708.94 |
+| denoise_light | `unet2d` | 2 | 4 | 1.3% | 26.4% | 138.09 | 185.11 | 187.61 | 184.93 | 185.11 |
+| denoise_light | `vit_b_16` | 4 | 4 | 0.0% | 63.6% | 141.21 | 255.77 | 388.05 | 379.00 | 379.05 |
+
+`DataLoader` runs logged as ERROR at N=12: 18 of 18. Ring buffer, `ResNet-50`:
+
+| Level | N | Repeats | Ring img/s | Start-up s |
+| :--- | ---: | ---: | ---: | ---: |
+| denoise_heavy | 8 | 3 | 321.0 (312.9 to 347.4) | 1.34 |
+| denoise_heavy | 12 | 3 | 387.0 (368.4 to 404.8) | 1.79 |
+| denoise_heavy | 20 | 3 | 459.0 (423.6 to 500.8) | 2.69 |
+| denoise_light | 6 | 3 | 606.1 (577.7 to 619.4) | 0.82 |
+| denoise_light | 8 | 3 | 667.7 (666.4 to 695.5) | 0.98 |
+| denoise_light | 12 | 3 | 744.9 (738.7 to 790.8) | 1.31 |
+| denoise_light | 16 | 3 | 755.2 (727.0 to 765.5) | 1.59 |
+| denoise_light | 20 | 3 | 723.3 (711.9 to 753.0) | 1.96 |
+
+### 6D. Mean extra time vs the best choice, by job size (start-up included, Stage 4 data)
+| Policy | 1,000 images | 5,505 images | 20,000 images | 100,000 images | 1,000,000 images |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `fixed_N0` | 0.0% | 2.6% | 15.7% | 24.0% | 28.3% |
+| `fixed_N1` | 63.5% | 2.5% | 2.3% | 4.9% | 7.3% |
+| `fixed_N2` | 138.6% | 15.2% | 4.8% | 3.0% | 4.2% |
+| `fixed_N4` | 293.9% | 44.9% | 14.5% | 5.2% | 4.5% |
+| `fixed_N6` | 437.7% | 72.5% | 23.5% | 7.1% | 4.5% |
+| `fixed_N8` | 586.7% | 100.5% | 32.7% | 9.0% | 4.5% |
+| `job_size_aware` | 0.0% | 2.5% | 2.3% | 4.9% | 7.3% |
+| `stage4_autotuner_v1` | 63.5% | 2.5% | 2.3% | 4.9% | 7.3% |
+
+### 6E. Paired robustness: both models scored on the same unseen images
+| Condition | n | ResNet-50 F1 | ViT-B/16 F1 | Gap pp [95% CI] | Gap range over folds | McNemar p |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| blurred | 1589 | 89.47 | 92.41 | +2.94 [+1.23, +4.84] | -7.4 to +10.3 | 9.9e-04 |
+| motion | 372 | 65.65 | 90.55 | +24.90 [+19.17, +30.60] | +13.4 to +47.1 | 0.0e+00 |
+| noisy | 1541 | 38.99 | 82.22 | +43.23 [+40.28, +46.23] | +29.6 to +60.7 | 0.0e+00 |
+| all_corrupted | 3502 | 67.90 | 87.63 | +19.73 [+18.09, +21.37] | +12.8 to +26.3 | 0.0e+00 |
+| clean | 5505 | 98.65 | 97.97 | -0.67 [-1.01, -0.34] | -1.0 to -0.5 | 9.0e-05 |
+
+### 6F. Five fold models (mean ± SD of Macro-F1), cascade threshold chosen on out-of-fold data
+| Subset | System | n | Macro-F1 | Range | Escalated |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| test_full | resnet50 | 1092 | 99.14 ± 0.17 | 98.89 to 99.29 |  |
+| test_full | vit_b_16 | 1092 | 98.88 ± 0.35 | 98.66 to 99.50 |  |
+| test_full | cascade | 1092 | 99.38 ± 0.19 | 99.08 to 99.58 | 1.7% |
+| test_disjoint_d6 | resnet50 | 368 | 99.15 ± 0.35 | 98.62 to 99.54 |  |
+| test_disjoint_d6 | vit_b_16 | 368 | 97.93 ± 0.62 | 97.37 to 98.95 |  |
+| test_disjoint_d6 | cascade | 368 | 98.99 ± 0.40 | 98.44 to 99.54 | 2.2% |
+| oof_corrupted | resnet50 | 3502 | 67.95 ± 5.42 | 60.87 to 74.56 |  |
+| oof_corrupted | vit_b_16 | 3502 | 87.56 ± 2.29 | 84.05 to 89.83 |  |
+| oof_corrupted | cascade | 3502 | 84.15 ± 3.87 | 79.98 to 88.17 | 36.0% |
+
+### 6G. Measured end-to-end throughput (1,024 images, one worker)
+| Input | System | Repeats | img/s | Escalated |
+| :--- | ---: | ---: | ---: | ---: |
+| clean_test | cascade | 3 | 873.9 (850.7 to 890.5) | 1.5% |
+| clean_test | resnet50 | 3 | 908.5 (893.5 to 924.0) | 0.0% |
+| clean_test | vit_b_16 | 3 | 350.4 (336.2 to 359.5) | 0.0% |
+| corrupted | cascade | 3 | 455.5 (442.6 to 456.6) | 41.8% |
+| corrupted | resnet50 | 3 | 820.2 (808.6 to 837.2) | 0.0% |
+| corrupted | vit_b_16 | 3 | 352.7 (345.8 to 363.4) | 0.0% |
+
+---
+
+## Table 7: Session 9 — Bahbouh & Ahmad (2025) Metrics and Memory-Aware Tuner
+- **Source:** `results/stage9_*.csv`
+
+### 7A. ET_slope (percentage points of efficiency per doubling of workers)
+| Curve | Levels | Efficiency % | Up to 8 | All levels | Source |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| threads (light) | 1 2 4 8 16 | 100.0 90.9 75.1 32.7 13.5 | -21.78 | -23.11 | `stage9_scaling.csv` |
+| processes (light) | 1 2 4 8 16 | 100.0 89.5 76.2 57.6 37.4 | -14.06 | -15.7 | `stage9_scaling.csv` |
+| C++/OpenMP (light) | 1 2 4 8 | 100.0 92.0 82.5 64.6 | -11.56 | -11.56 | `stage1_cpu.csv` |
+| ResNet-50 DataLoader, denoise_light | 1 2 4 8 | 100.0 92.9 88.3 63.3 | -11.46 | -11.46 | `stage8_tuner_sweep.csv` |
+| ResNet-50 DataLoader, denoise_heavy | 1 2 4 8 | 100.0 91.6 86.8 56.8 | -13.45 | -13.45 | `stage8_tuner_sweep.csv` |
+
+### 7B. RUE at `B=32` (whole GPU as the partition)
+| Setting | Model | K | Precision | img/s | Achieved / peak TFLOPS | RUE compute | RUE memory | Memory source |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| single_stream | `resnet50` | 1 | fp16 | 924.8 | 7.56 / 63.41 | 11.92% | 3.75% | pytorch_peak_allocated |
+| single_stream | `resnet50` | 1 | fp32 | 370.2 | 3.03 / 15.85 | 19.09% | 5.66% | pytorch_peak_allocated |
+| single_stream | `unet2d` | 1 | fp16 | 169.6 | 12.51 / 63.41 | 19.72% | 23.35% | pytorch_peak_allocated |
+| single_stream | `unet2d` | 1 | fp32 | 67.0 | 4.94 / 15.85 | 31.17% | 34.91% | pytorch_peak_allocated |
+| single_stream | `vit_b_16` | 1 | fp16 | 330.6 | 11.61 / 63.41 | 18.32% | 6.7% | pytorch_peak_allocated |
+| single_stream | `vit_b_16` | 1 | fp32 | 125.3 | 4.4 / 15.85 | 27.78% | 7.6% | pytorch_peak_allocated |
+| L4a_multiprocess_wddm | `resnet50` | 1 | fp16 | 913.0 | 7.46 / 63.41 | 11.77% | 16.34% | whole_gpu_driver |
+| L4a_multiprocess_wddm | `resnet50` | 2 | fp16 | 911.2 | 7.45 / 63.41 | 11.75% | 20.98% | whole_gpu_driver |
+| L4a_multiprocess_wddm | `resnet50` | 3 | fp16 | 907.9 | 7.42 / 63.41 | 11.7% | 27.7% | whole_gpu_driver |
+| L4a_multiprocess_wddm | `unet2d` | 1 | fp16 | 172.4 | 12.72 / 63.41 | 20.06% | 40.52% | whole_gpu_driver |
+| L4a_multiprocess_wddm | `unet2d` | 2 | fp16 | 166.3 | 12.27 / 63.41 | 19.35% | 71.27% | whole_gpu_driver |
+| L4a_multiprocess_wddm | `unet2d` | 3 | fp16 | 117.7 | 8.68 / 63.41 | 13.69% | 97.06% | whole_gpu_driver |
+| L4a_multiprocess_wddm | `vit_b_16` | 1 | fp16 | 357.0 | 12.54 / 63.41 | 19.77% | 19.07% | whole_gpu_driver |
+| L4a_multiprocess_wddm | `vit_b_16` | 2 | fp16 | 328.9 | 11.55 / 63.41 | 18.22% | 28.44% | whole_gpu_driver |
+| L4a_multiprocess_wddm | `vit_b_16` | 3 | fp16 | 330.8 | 11.62 / 63.41 | 18.32% | 37.71% | whole_gpu_driver |
+| L4b_multistream_threads | `resnet50` | 1 | fp16 | 846.0 | 6.92 / 63.41 | 10.91% | 15.8% | whole_gpu_driver |
+| L4b_multistream_threads | `resnet50` | 2 | fp16 | 853.4 | 6.98 / 63.41 | 11.0% | 19.38% | whole_gpu_driver |
+| L4b_multistream_threads | `resnet50` | 3 | fp16 | 868.5 | 7.1 / 63.41 | 11.2% | 23.14% | whole_gpu_driver |
+| L4b_multistream_threads | `unet2d` | 1 | fp16 | 177.4 | 13.08 / 63.41 | 20.63% | 41.89% | whole_gpu_driver |
+| L4b_multistream_threads | `unet2d` | 2 | fp16 | 173.2 | 12.77 / 63.41 | 20.14% | 69.07% | whole_gpu_driver |
+| L4b_multistream_threads | `unet2d` | 3 | fp16 | 170.4 | 12.57 / 63.41 | 19.82% | 96.91% | whole_gpu_driver |
+| L4b_multistream_threads | `vit_b_16` | 1 | fp16 | 362.0 | 12.72 / 63.41 | 20.05% | 19.0% | whole_gpu_driver |
+| L4b_multistream_threads | `vit_b_16` | 2 | fp16 | 333.2 | 11.7 / 63.41 | 18.46% | 22.24% | whole_gpu_driver |
+| L4b_multistream_threads | `vit_b_16` | 3 | fp16 | 328.5 | 11.54 / 63.41 | 18.2% | 26.38% | whole_gpu_driver |
+
+### 7C. Tuner with memory limit, `denoise_medium` (limit 5 workers; loss against best N that ran)
+| Model | Old rule | New rule | Best N | N=1 | N=2 | N=4 | N=6 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `resnet50` | 12 (could not run) | 4 (16.1%) | 6 | 80.2 | 135.5 | 252.5 | 301.1 |
+| `unet2d` | 4 (0.0%) | 4 (0.0%) | 4 | 80.5 | 137.1 | 187.8 | 185.7 |
+| `vit_b_16` | 8 (could not run) | 4 (21.2%) | 6 | 78.9 | 135.7 | 243.6 | 309.4 |
+
+Runs logged as ERROR, by N: {8: 9, 12: 9}.

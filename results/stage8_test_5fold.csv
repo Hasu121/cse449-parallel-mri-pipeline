@@ -1,0 +1,10 @@
+subset,system,tau,n_images,f1_mean_5folds,f1_std,f1_min,f1_max,escalated_pct
+test_full,resnet50,,1092,99.1404,0.1656,98.89,99.2884,
+test_full,vit_b_16,,1092,98.8779,0.3491,98.6588,99.4972,
+test_full,cascade,0.94,1092,99.3799,0.1867,99.0795,99.5801,1.7399
+test_disjoint_d6,resnet50,,368,99.1453,0.3486,98.6197,99.5378,
+test_disjoint_d6,vit_b_16,,368,97.9314,0.6153,97.3704,98.9455,
+test_disjoint_d6,cascade,0.94,368,98.9949,0.4013,98.4426,99.5378,2.1739
+oof_corrupted,resnet50,,3502,67.9499,5.4153,60.8712,74.5582,
+oof_corrupted,vit_b_16,,3502,87.5646,2.2949,84.0479,89.8269,
+oof_corrupted,cascade,0.94,3502,84.1547,3.8694,79.9783,88.1667,35.9794

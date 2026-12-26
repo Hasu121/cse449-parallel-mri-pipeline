@@ -1,118 +1,109 @@
-# CSE 449 Group 14 — Presentation Deck Outline, Speaker Script & Q&A Defense
+# CSE 449 Group 14: Slides, Speaker Notes and Q&A
 
-- **Title:** Four-Level Parallelism and Clinical Robustness in Deep Brain Tumor MRI Pipelines on Hybrid Windows Workstations
-- **Presenters:** Hasnain Ashraf (`24241162`) & Shahed Parvez Kallol (`23101263`) — Group 14, CSE 449
-- **Target Duration:** 12 Minutes (`12` slides, ~1 min/slide) + 3–5 Minutes Faculty Q&A
-- **Priority Order:** L1–L4 Parallel Systems Engineering first (`Slides 1–8`), Clinical Pareto & Cascade Synthesis second (`Slides 9–12`).
-
----
-
-## Slide-by-Slide Outline & Verbatim Speaker Notes
-
-### Slide 1 — Title & Problem Motivation
-- **Visuals:** System block diagram (`Disk -> L1 CPU -> L2 Ring/DataLoader -> L3 GPU FP16/Streams -> L4 Concurrency -> Clinical Triage`).
-- **Bullets:**
-  - Deep learning pipelines routinely underutilize GPUs due to unprofiled CPU, IPC, OS, and memory-tier bottlenecks.
-  - Native Windows 11 hybrid workstation: Intel i7-13700H (`6P+8E/20T`), 32 GB RAM, NVIDIA RTX 4060 Laptop (8 GB WDDM).
-  - Workload vehicle: 4-class Brain Tumor MRI (`ResNet-50`, `ViT-B/16`, `UNet2D`).
-- **Speaker Notes:** "Good morning everyone. In CSE 449 Group 14, we used brain tumor MRI classification and segmentation as a controlled systems-benchmarking vehicle to dissect four levels of parallelism on a native Windows 11 hybrid workstation—an Intel i7-13700H with 6 Performance and 8 Efficiency cores paired with an 8 GB RTX 4060 Laptop GPU under WDDM. Our goal was to replace ad-hoc tuning heuristics like `num_workers=8` with rigorous measurement, custom parallel primitives, and an analytical auto-tuner."
-
-### Slide 2 — Stage 0: Dataset Integrity, Cropping & pHash Leakage Audit
-- **Visuals:** Summary callout box (`10,936 -> 10,471` MD5 dedup; `40.53% -> 18.62%` black-border crop; `97.47%` synthetic derivation; `66.30%` `test` `d <= 6` near-dups).
-- **Bullets:**
-  - Purged `465` exact MD5 duplicates/leaks -> `10,471` unique `224x224` scans (`5,505` train, `1,092` test, `3,874` synthetic).
-  - Brain-contour cropping removes `-21.90 pp` dead-black border waste (`40.53% -> 18.62%` at grayscale `<= 10`).
-  - `64`-bit pHash audit exposes `97.47%` synthetic derivation from `train` and `66.30%` near-duplicate leakage into `test` (`368` strict `d > 6` disjoint).
-- **Speaker Notes:** "Before benchmarking a single kernel, we audited the dataset cryptographically and perceptually. Removing 465 exact MD5 leaks locked 10,471 unique scans, and brain-contour cropping cut dead-black borders from 40.53% down to 18.62%. Crucially, 64-bit pHash proved that 97.47% of the challenging folders are synthetic transforms of training images—so we strictly treat them as in-distribution corruption sensitivity, never external clinical validation."
-
-### Slide 3 — L1 CPU Data Parallelism: Hybrid P+E Cores & OpenMP Scaling
-- **Figures:** `../figures/stage1_strong_scaling.svg`, `../figures/stage1_pcore_vs_unpinned.svg`
-- **Bullets:**
-  - Python `serial` (`N=1`): `1,723.83 img/s`; `threads` peaks at `5,863.69 img/s` (`N=6`, `0.001s` startup) vs. `processes` `4,460.15 img/s` (`1.723s` startup).
-  - **Hybrid GIL Lock-Convoy Discovery:** Unpinned `threads` collapses at `N=12` (`3,859.06 img/s`); P-core affinity (`0–11`) rescues **`+53.0%`** (`5,905.15 img/s`).
-  - **C++/OpenMP (`N=20`):** `cpp_openmp_pure` hits **`6,916.45 img/s` (`7.98x`, `dynamic,16`)** and **`7,085.69 img/s` (`guided`)** using all 20 P+E threads.
-- **Speaker Notes:** "At Level 1, OpenCV releases the GIL so Python threads beat Windows spawn processes up to N=6. Beyond N=6, unpinned threads spill onto slower Efficiency cores and suffer a GIL lock convoy—dropping to 3,859 images per second at N=12. Pinning threads to P-cores rescues +53.0%. Meanwhile, GIL-free C++/OpenMP scales across all 20 P+E threads to 7,085.69 images per second under guided scheduling."
-
-### Slide 4 — L1 Diagnostics: Karp-Flatt `e`, Chunksize, Weak Scaling & Cold-Disk Stalls
-- **Figures:** `../figures/stage1_karp_flatt_and_startup.svg`, `../figures/stage1_schedules_chunksize_storage.svg`, `../figures/stage1_weak_scaling.svg`
-- **Bullets:**
-  - Karp-Flatt serial fraction `e`: `0.0793` (`cpp_openmp_pure`) vs. `0.1570` (`threads`).
-  - Windows `spawn` IPC optimal at `chunksize=8` (`5,119.83 img/s` vs. `3,684.87` at `chunk=1`).
-  - Win32 `FILE_FLAG_NO_BUFFERING` (`cold_disk`) cuts `threads (N=6)` throughput `2.0x` (`5,935.71 -> 2,965.56 img/s`).
-- **Speaker Notes:** "Our Level 1 diagnostics isolate three practical knobs: Karp-Flatt e confirms low serial overhead in OpenMP, chunksize=8 balances pipe contention and stragglers in Windows spawn IPC, and bypassing the OS page cache with Win32 NO_BUFFERING cuts multi-threaded throughput in half—motivating our Level 2 cold-disk crossover test."
-
-### Slide 5 — L2 Pipeline Parallelism: Custom `SharedMemory` Ring vs. PyTorch `DataLoader`
-- **Figures:** `../figures/stage2_throughput_and_gpu_idle.svg`, `../figures/stage2_stage_breakdown.svg`, `../figures/stage2_queue_depth_latency.svg`, `../figures/stage2_cold_disk_and_startup.svg`
-- **Bullets:**
-  - Overlapping CPU and GPU drops `ResNet-50` GPU idle from `45.16%` (`N=0`) to `4.09%` (`N=1`, `880.87 img/s`) and `ViT-B/16` from `22.97%` to `0.94%`.
-  - **Custom `SharedMemory` Ring (`N=6`):** `5.03s` startup vs. `19.42s` `DataLoader` (**`3.87x` faster startup**, **`2.18x` faster E2E**: `459.5` vs. `210.8 img/s`).
-  - Queue depth `K=2` beats `K=16` (`864.2` vs `846.5 img/s`, lower RSS/p95 due to LLC pressure); `cold_disk` shifts `ResNet-50` crossover from `N=1` to `N=2`.
-- **Speaker Notes:** "At Level 2, a single worker already drops GPU idle below 5% on cached data. The surprise on Windows is spawn startup: PyTorch DataLoader workers each import CUDA DLLs, taking 19.4 seconds at N=6. Our pure-CPU SharedMemory ring buffer starts 3.87x faster in 5.0 seconds, delivering over 2x higher end-to-end throughput with zero leaked memory blocks."
-
-### Slide 6 — L3 GPU Parallelism: 3-Model Taxonomy, FP16, Dual-Stream & `uint8` Offload
-- **Figures:** `../figures/stage3_l3a_batch_precision.svg`, `../figures/stage3_l3b_l3c_overlap_offload.svg`
-- **Bullets:**
-  - Three-model regime: `ResNet-50` (compute/PCIe-sensitive, `924.8 img/s` `FP16` `2.50x`), `ViT-B/16` (attention-bound, `365.3 img/s` `2.94x`), `UNet2D` (VRAM/bandwidth-bound, `169.1 img/s` `2.80x`, `-34.2%` VRAM in `FP16`).
-  - **L3b Dual-Stream Overlap:** `+12.7%` on `ResNet-50` (`880.9 -> 992.8 img/s`, `p50` `38.0 -> 29.7 ms`).
-  - **L3c GPU `uint8` Offload (`4.82` vs `19.27 MB`):** Cuts H2D latency **`3.51x`** (`1.631 -> 0.465 ms`), boosting `ResNet-50` **`+16.6%`** (`934.3 img/s`).
-- **Speaker Notes:** "At Level 3, FP16 Tensor Cores deliver 2.50x to 2.94x speedups across all three architectures and cut UNet2D's B=64 VRAM by 34.2%. For fast CNNs like ResNet-50, double-buffered dual CUDA streams add +12.7% and offloading uint8 normalization to the GPU cuts PCIe transfer time 3.51x for a +16.6% gain."
-
-### Slide 7 — L4 Single-GPU Concurrency: Windows WDDM PCIe Paging Cliff
-- **Figures:** `../figures/stage3_l4_throughput.svg`, `../figures/stage3_l4_latency_and_vram.svg`
-- **Bullets:**
-  - Single-process multi-stream `L4b` beats multi-process WDDM `L4a` by **`+26.5%`** on `ResNet-50 B=8 K=2` (`1,166.8` vs. `922.6 img/s`) and saves up to **`-912 MB`** VRAM on `ViT-B/16`.
-  - **WDDM Paging Cliff (`UNet2D B=32 K=3`, `~7.91/8.19 GB`):** Instead of throwing OOM, Windows WDDM silently pages `L4a` across PCIe—crashing throughput **`-30.9%`** (`117.7` vs `170.4 img/s`) and exploding **`p99` latency `4.9x` (`3,160.7 ms` vs `649.0 ms`)**.
-- **Speaker Notes:** "Level 4 exposed our most dramatic Windows GPU finding. Sharing one CUDA context via multi-stream threads consistently beats multi-process WDDM. Worse, when three UNet2D processes approach the 8 GB VRAM ceiling, Windows WDDM does not crash with an OOM—it silently pages across PCIe, causing a 4.9x p99 tail-latency explosion to 3.16 seconds."
-
-### Slide 8 — Stage 4: 189-Run Sweep & Pre-Registered Analytical Auto-Tuner (v1 & v2)
-- **Figures:** `../figures/stage4_sweep_curves.svg`, `../figures/stage4_e2e_vs_steady_tax.svg`, `../figures/stage4_autotuner_parity.svg`, `../figures/stage6_5_autotuner_v1_vs_v2.svg`
-- **Bullets:**
-  - Pre-registered `v1` calibrates in **`29.88s`** (**`128.3x` faster** than `3,835s` 189-run sweep) and locks `N*=1` across all 9 workloads.
-  - Beats blind `N=8` by **`1.97x`** (`22.5s` startup saved) and `N=12` by **`2.65x`** (`36.4s` saved, up to `4.60x` on `ResNet-50 B=32`) while preventing deterministic `WinError 1455` host-commit crashes at `unet2d B=32 N=12`.
-  - Honest residual diagnosis: `v1` MAPE `34.52%` -> `v2` (`12.3s` probe) `31.78%` due to multi-minute laptop thermal sag (`2,550 -> 2,298 MHz`) and `B=1` `DataLoader` IPC.
-- **Speaker Notes:** "To unify Levels 1 through 4, we pre-registered an analytical stage-rate Auto-Tuner before running a 189-run full sweep. In under 30 seconds—128x faster than grid search—it selects N*=1, beating blind N=8 and N=12 by 2x to 4.6x in single-epoch E2E speed and completely avoiding the deterministic WinError 1455 virtual-commit crash we logged on UNet2D at N=12."
-
-### Slide 9 — Stage 5: Leakage-Isolated 5-Fold CV & Clinically Lossless FP16 Parity
-- **Figures:** `../figures/stage5_cv_and_test_metrics.svg`, `../figures/stage5_confusion_and_robustness.svg`
-- **Bullets:**
-  - 5-fold pHash-`GroupKFold` (`3,000` `d <= 6` clusters, `0` leaks): `ResNet-50` **`98.69% ± 0.19%`** (`9.0 min`), `ViT-B/16` **`98.24% ± 0.25%`** (`24.4 min`).
-  - Strict `d > 6` disjoint `test` (`N=368`) exposes `-0.99 pp` inflation on `ViT-B/16` (`98.89% -> 97.90%`) and `94.3%` near-dup rate in `no_tumor`.
-  - **FP32 vs. FP16 Parity:** **`100.000%`** agreement on `ViT-B/16`, **`99.908%`** (`1,091/1,092`, `100%` on `d > 6`) on `ResNet-50` -> FP16 speedup is clinically lossless.
-- **Speaker Notes:** "Closing the clinical loop with our Auto-Tuner's B=32, N=1, FP16 config, both models exceed 98% Macro-F1 under strict zero-leakage pHash-GroupKFold. Most importantly, FP16 matches IEEE FP32 on 100% of ViT-B/16 and 99.91% of ResNet-50 test predictions—proving our 2.5x to 2.9x Tensor Core speedup costs zero diagnostic accuracy."
-
-### Slide 10 — Architectural Robustness Trade-Off & Pure-PyTorch Explainability
-- **Figures:** `../figures/stage5_explainability.svg`, `../figures/stage6_5_unseen_robustness_and_cascade.svg` (Panel A)
-- **Bullets:**
-  - Under synthetic `noisy` and `motion` corruptions, `ResNet-50` collapses (`46.85%` / `68.46%` F1, `PSI 1.42–1.99`) while `ViT-B/16` stays resilient (`84.93%` / `96.88%` F1, `PSI 0.11–0.35`).
-  - **Unseen-Base-Anatomy Proof (`base_in_val_fold`):** `ViT-B/16` still wins by **`+38.95 pp` (`noisy`)** and **`+20.79 pp` (`motion`)** on strictly unseen anatomies.
-  - Pure-PyTorch Grad-CAM vs. 12-layer Attention Rollout visualizes localized vs. global tumor attention on `d > 6` scans.
-- **Speaker Notes:** "Here is the decisive clinical-systems trade-off: ResNet-50 is 2.6x faster, but its local 3x3 convolutions collapse under high-frequency noise and motion artifacts. ViT-B/16's global 16x16 patch attention beats ResNet-50 by +39 points on strictly unseen noisy anatomies and +21 points on unseen motion scans—proving this resilience is architectural, not memorization."
-
-### Slide 11 — Confidence-Gated Clinical Triage Cascade (`ResNet-50 -> ViT-B/16`)
-- **Figures:** `../figures/stage6_5_unseen_robustness_and_cascade.svg` (Panel B)
-- **Bullets:**
-  - Router: `if max_prob(ResNet-50) < tau -> escalate to ViT-B/16`.
-  - **Clean `test_full` (`tau=0.80–0.98`):** Escalates `< 2.2%`, hits **`99.48%` F1** at **`822.5 img/s` (`2.54x` faster than ViT)**.
-  - **Corrupted Scans (`tau=0.95–0.98`):** Recovers **`+14.9 to +18.0 pp`** (`86.5%–89.5%` F1) at **`400–446 img/s` (`1.24x–1.38x` vs ViT)**.
-  - **Overconfidence Insight:** `48.2%` of wrong `ResNet-50` `noisy` predictions have confidence `>= 0.90` -> pair gate with an input-SNR pre-filter.
-- **Speaker Notes:** "Rather than forcing a binary choice between ResNet-50's speed and ViT-B/16's robustness, our confidence-gated cascade runs ResNet-50 first and escalates uncertain scans to ViT-B/16. On clean scans it escalates under 2%, beats both standalone models at 99.48% F1, and runs 2.54x faster than ViT. Because CNNs can be overconfident under severe noise, pairing this gate with a lightweight input-SNR pre-filter is our recommended clinical deployment architecture."
-
-### Slide 12 — Summary, Limitations & Reproducibility
-- **Bullets:**
-  - End-to-end 4-level synthesis: P-core affinity (`+53%`), `SharedMemory` ring (`3.87x` startup), FP16+dual-stream+`uint8` offload, `L4b` vs. WDDM cliff (`4.9x p99`), Auto-Tuner (`128x` faster, `2.65x` E2E), lossless FP16 & triage cascade.
-  - Honest scope boundaries: Windows WDDM vs. Linux MPS; no non-overlapping external clinical cohort; Bahbouh & Ahmad `RUE`/`ET_slope` formally omitted per Hard Rule 6.
-  - Reproducibility: `32 / 32` automated `pytest` checks passing across Stages 0–6; `21` vector SVGs; programmatic Master Traceability Tables.
-- **Speaker Notes:** "To conclude, every claim in this study is backed by resumable CSV checkpoints, 21 vector figures, and 32 automated verification tests. Thank you, and we welcome your questions."
+**Title:** Four Levels of Parallelism in a Brain Tumor MRI Pipeline on One Windows Workstation
+**Presenters:** Hasnain Ashraf (`24241162`), Shahed Parvez Kallol (`23101263`)
+**Length:** 12 slides, about 12 minutes, plus questions
 
 ---
 
-## Faculty Q&A Defense Sheet
+### Slide 1: When do more workers help?
+- Pipeline: read, preprocess (CPU), copy, run model (GPU)
+- Question: which mix of parallelism is fastest, and can we predict it?
+- One laptop: i7-13700H, RTX 4060 8 GB, Windows 11
+- **Say:** "People often set eight workers and hope. We measured when extra workers help, when they hurt, and whether you can know in advance. MRI classification is our workload. Parallelism is our subject."
 
-1. **Q: Why did you omit `RUE` and `ET_slope` from Bahbouh & Ahmad (2025)?**  
-   **A:** Under our zero-silent-assumption rule, we never fabricate unverified equations. Because the verbatim PDF equations were not locally available, we used universally standardized HPC metrics (Speedup, Efficiency, Karp-Flatt `e`, Gustafson scaling, GPU Idle%, p50/p95/p99, VRAM, and Regret) and retained explicit `NotImplementedError` hooks in `src/metrics.py` for drop-in extension.
-2. **Q: Why did Auto-Tuner v1 and v2 both have ~32–35% MAPE, and why is it still useful?**  
-   **A:** Two physical effects: a 10–30s cold calibration runs at 2,550 MHz boost clocks while 60-minute laptop sweeps settle to ~2,298 MHz thermal equilibrium (~15–20% sag), and `B=1` `DataLoader` incurs per-batch IPC/D2H sync overhead. Crucially, relative stage ordering is preserved—picking `N*=1` with `6.69%` mean steady-state regret, `1.97x–2.65x` faster E2E speed, and zero `WinError 1455` crashes.
-3. **Q: Why didn't `UNet2D` fail with CUDA OOM at `B=32, K=3` in L4a?**  
-   **A:** Windows WDDM virtualizes GPU memory into Shared System RAM across PCIe. Instead of raising a Linux-style CUDA OOM at 7.91/8.19 GB, WDDM silently pages activations over PCIe, degrading throughput `-30.9%` and spiking `p99` latency `4.9x` to `3,160.7 ms`.
-4. **Q: Isn't `synthetic_robustness` leaked from `train`?**  
-   **A:** Yes—our Stage 0 pHash audit proved `97.47%` derivation from `train`, so we never claim it as external clinical validation. Furthermore, in Session 6.5 we stratified `synthetic_robustness` by strictly unseen validation-fold base anatomies (`base_in_val_fold`) and confirmed `ViT-B/16`'s `+38.95 pp` (`noisy`) and `+20.79 pp` (`motion`) advantage holds identically on unseen anatomies.
+### Slide 2: Four levels
+- L1 CPU: serial, threads, processes, OpenMP
+- L2 pipeline: sequential, DataLoader, our shared-memory ring
+- L3 GPU: batch, FP16, overlap, GPU preprocessing
+- L4 concurrency: several models on one GPU
+- **Say:** "We test each level alone, then combine them. Every setting ran at least three times in random order, and failures are recorded, not dropped."
+
+### Slide 3: Checking the data
+- 10,936 images, 465 exact duplicates removed, 10,471 left
+- 97.5% of the corrupted images are altered training images
+- 66.3% of test images closely resemble a training image
+- **Say:** "The data needed care. Many test images look like training images, so we also report a strict subset of 368 with no close match."
+
+### Slide 4: L1, threads or processes?
+- **Figure:** `../figures/stage8_systems.svg` (left)
+- Threads: best up to 6 workers, then lose 38% by 12
+- P-core pinning recovers most of that (+48%)
+- Processes scale to 20 workers: 7,730 images/s
+- **Say:** "Threads win at small counts. Past six they interfere with each other. On the same efficiency cores, processes are faster than threads, so the problem is sharing one process, not only slow cores. The Python lock is the likely cause."
+
+### Slide 5: L2, overlapping CPU and GPU
+- **Figure:** `../figures/stage2_throughput_and_gpu_idle.svg`
+- One worker cuts GPU idle time from 45% to 4% (ResNet-50)
+- Our ring starts 3.9× faster at 6 workers (5.0 s against 19.4 s)
+- It is about 6% slower in steady state
+- **Say:** "On Windows every DataLoader worker loads CUDA, about three seconds each. Our workers do not. We pay a little steady speed because of one extra copy."
+
+### Slide 6: L3, using one GPU well
+- **Figure:** `../figures/stage3_l3a_batch_precision.svg`
+- FP16: 2.5 to 2.9× faster at large batches
+- Transfer overlap: +4.6%, close to the 5% limit
+- GPU preprocessing: +16.6%, mostly CPU work avoided
+- **Say:** "FP16 is the big win. Overlap can only hide the copy time, which is about five percent of a batch, and we got nearly all of it."
+
+### Slide 7: L4, sharing one GPU
+- **Figure:** `../figures/stage3_l4_latency_and_vram.svg`
+- Helps mainly at batch size 1
+- Three U-Net processes near the memory limit: p99 latency 0.65 to 3.2 s
+- **Say:** "Sharing helps when one stream cannot fill the GPU. Near the memory limit there is no error, just a sudden slowdown. The likely cause is Windows moving GPU memory into system RAM."
+
+### Slide 8: Best worker count depends on the job
+- Light workload: the tuner always picks 1 worker, so a fixed rule does as well
+- 1,000 images: no workers is best
+- Long jobs: 2 or more workers catch up
+- **Say:** "This surprised us. For small jobs the sequential version wins, because start-up costs more than it saves."
+
+### Slide 9: Heavy preprocessing, a real test
+- **Figure:** `../figures/stage8_systems.svg` (right)
+- Added denoising; predictions saved before running
+- Tuner within 1.4% of the best in 4 of 6 cases; its other 2 picks could not run
+- DataLoader fails at 12 workers; our ring runs at 20 (47% faster on heavy denoising)
+- **Say:** "This is our main result. When CPU work is heavy, using one worker loses up to 80 percent. The tuner finds the right count, but it ignores memory, and twice it chose 12 workers, which DataLoader cannot start here. Our ring buffer can. We then gave the tuner a memory limit. On a new workload every choice ran, but it was cautious and lost up to 21 percent of the speed."
+
+### Slide 10: Speed against robustness
+- **Figure:** `../figures/stage8_models.svg` (left)
+- Clean images: ResNet-50 is 0.7 points better
+- Noisy images: ViT-B/16 is 43.2 points better
+- Same images, never seen in training
+- **Say:** "ResNet is 2.6 times faster but breaks under noise. We first compared the models on different images, noticed the mistake, and repeated it fairly. The conclusion held."
+
+### Slide 11: Cascade
+- **Figure:** `../figures/stage8_models.svg` (right)
+- ResNet-50 first; unsure images go to ViT-B/16
+- Clean: 874 images/s, 2.5× faster than ViT-B/16
+- Corrupted: 455 images/s, about 3 points below ViT-B/16
+- **Say:** "The cascade gives most of ViT's robustness at higher speed. These speeds are measured, and the threshold was not chosen on test data."
+
+### Slide 12: What we learned
+- No single best worker count
+- What a worker loads limits how many can run
+- Re-testing changed several of our first conclusions
+- Limits: one laptop, no external medical data, no segmentation accuracy
+- **Say:** "The right amount of parallelism depends on the workload, the job size and memory. And checking our own results was worth it. Thank you."
+
+---
+
+## Likely Questions
+
+1. **Why not just use 8 workers?** In steady state 8 is often fine. It takes 25 to 37 seconds to start with DataLoader, so it is a poor choice for short jobs.
+2. **What is new here?** The ring buffer with CUDA-free workers, a tuner tested with predictions saved first, and measured limits on when each kind of parallelism helps.
+3. **Why did the tuner pick settings that fail?** The first version modelled speed, not memory. We added a memory limit and tested it on a new workload. Every choice ran, but the limit was a little too strict.
+4. **How sure are you about the GIL?** Processes and threads used the same cores and gave different speeds, so in-process sharing is the cause. The GIL is the likely part, but we did not trace it.
+5. **Is accuracy near 99% realistic?** Not for a hospital. Many test images resemble training images, and we have no external data.
+6. **Why is C++ slower than Python here?** Python calls OpenCV, which is highly optimised. Our C++ uses a simple image decoder. It scales well but starts from a slower base.
+7. **What are RUE and ET_slope?** RUE is the share of the GPU's peak speed or memory in use. ET_slope is how fast efficiency falls each time workers double: about −14 points for processes and −22 for threads. We checked our ET_slope code against the example in the paper.
+8. **Why no segmentation scores?** This dataset has no tumor masks. U-Net is a speed workload only.
+9. **Why is ViT more robust?** We measured that it is, not why. The two models differ in pretraining as well as architecture.
+
+---
+
+## Backup Figures
+
+**Current:** `../figures/stage1_karp_flatt_and_startup.svg`, `../figures/stage1_schedules_chunksize_storage.svg`, `../figures/stage1_weak_scaling.svg`, `../figures/stage2_cold_disk_and_startup.svg`, `../figures/stage2_queue_depth_latency.svg`, `../figures/stage2_stage_breakdown.svg`, `../figures/stage3_l4_throughput.svg`, `../figures/stage4_sweep_curves.svg`, `../figures/stage4_e2e_vs_steady_tax.svg`, `../figures/stage4_autotuner_parity.svg`, `../figures/stage5_cv_and_test_metrics.svg`, `../figures/stage5_confusion_and_robustness.svg`, `../figures/stage5_explainability.svg`, `../figures/stage6_5_autotuner_v1_vs_v2.svg`
+
+**Do not present (replaced by Session 8, kept for the record):** `../figures/stage1_strong_scaling.svg` and `../figures/stage1_pcore_vs_unpinned.svg` (process curves), `../figures/stage3_l3b_l3c_overlap_offload.svg` (overlap gain), `../figures/stage6_5_unseen_robustness_and_cascade.svg` (different images per model, calculated speeds)

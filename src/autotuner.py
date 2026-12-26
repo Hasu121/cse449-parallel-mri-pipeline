@@ -159,6 +159,38 @@ def select_optimal_workers(
     return max(preds_by_n.keys())
 
 
+def available_commit_gb() -> float:
+    """Memory Windows can still promise to programs (RAM plus page file), in GB."""
+    import ctypes
+
+    class _Status(ctypes.Structure):
+        _fields_ = [("length", ctypes.c_ulong), ("load", ctypes.c_ulong)] + [
+            (k, ctypes.c_ulonglong) for k in ("phys", "avail_phys", "commit", "avail_commit", "virt", "avail_virt", "ext")]
+
+    st = _Status()
+    st.length = ctypes.sizeof(st)
+    if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(st)):
+        raise ctypes.WinError()
+    return st.avail_commit / 2**30
+
+
+def plan_workers(
+    preds_by_n: dict[int, float],
+    max_workers: int,
+    job_images: int | None = None,
+    startup_s_by_n: dict[int, float] | None = None,
+) -> int:
+    """Pick N among counts that fit in memory: least total time if the job size is known, else the 95% rule."""
+    ok = {n: r for n, r in preds_by_n.items() if n <= max_workers}
+    if not ok:
+        raise ValueError("no worker count fits in memory")
+    if job_images is None:
+        return select_optimal_workers(ok)
+    if startup_s_by_n is None:
+        raise ValueError("job_images needs startup_s_by_n")
+    return min(sorted(ok), key=lambda n: startup_s_by_n[n] + job_images / ok[n])
+
+
 def run_autotuner_calibration(
     *,
     n_probe_images: int = 128,

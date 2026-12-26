@@ -1,0 +1,10 @@
+model,batch_size,break_even_images_N1_vs_N0
+resnet50,1,
+resnet50,8,6095.0
+resnet50,32,4420.0
+unet2d,1,2556.0
+unet2d,8,5012.0
+unet2d,32,4345.0
+vit_b_16,1,6872.0
+vit_b_16,8,4310.0
+vit_b_16,32,5768.0
