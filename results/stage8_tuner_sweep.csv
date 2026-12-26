@@ -1,0 +1,109 @@
+config_key,repeat_id,level,model,n_workers,batch_size,n_items,startup_s,steady_state_s,steady_state_ips,queue_wait_pct,gpu_clock_end_mhz,gpu_temp_end_c,status,error_msg,timestamp_utc
+S8T__denoise_heavy__resnet50__N2,1,denoise_heavy,resnet50,2,32,1024,9.151,8.009,127.86,84.48,1635.0,55.0,OK,,2026-12-26T07:01:31Z
+S8T__denoise_heavy__unet2d__N2,3,denoise_heavy,unet2d,2,32,1024,9.151,8.1131,126.22,35.0,2565.0,63.0,OK,,2026-12-26T07:01:42Z
+S8T__denoise_heavy__vit_b_16__N2,3,denoise_heavy,vit_b_16,2,32,1024,9.151,8.1385,125.82,69.5,2565.0,62.0,OK,,2026-12-26T07:01:52Z
+S8T__denoise_heavy__unet2d__N2,2,denoise_heavy,unet2d,2,32,1024,9.151,7.9691,128.5,32.79,2565.0,64.0,OK,,2026-12-26T07:02:02Z
+S8T__denoise_heavy__vit_b_16__N2,1,denoise_heavy,vit_b_16,2,32,1024,9.151,8.135,125.88,69.41,2550.0,63.0,OK,,2026-12-26T07:02:12Z
+S8T__denoise_heavy__resnet50__N2,3,denoise_heavy,resnet50,2,32,1024,9.151,8.2058,124.79,84.14,1620.0,57.0,OK,,2026-12-26T07:02:22Z
+S8T__denoise_heavy__vit_b_16__N2,2,denoise_heavy,vit_b_16,2,32,1024,9.151,8.0152,127.76,69.05,2565.0,63.0,OK,,2026-12-26T07:02:32Z
+S8T__denoise_heavy__resnet50__N2,2,denoise_heavy,resnet50,2,32,1024,9.151,8.1056,126.33,84.08,1620.0,57.0,OK,,2026-12-26T07:02:42Z
+S8T__denoise_heavy__unet2d__N2,1,denoise_heavy,unet2d,2,32,1024,9.151,8.0387,127.38,33.66,2520.0,64.0,OK,,2026-12-26T07:02:53Z
+S8T__denoise_light__resnet50__N2,1,denoise_light,resnet50,2,32,1024,9.109,3.7861,270.46,71.46,1635.0,58.0,OK,,2026-12-26T07:03:07Z
+S8T__denoise_light__unet2d__N2,3,denoise_light,unet2d,2,32,1024,9.109,5.5509,184.47,0.11,2295.0,77.0,OK,,2026-12-26T07:03:13Z
+S8T__denoise_light__vit_b_16__N2,3,denoise_light,vit_b_16,2,32,1024,9.109,3.9569,258.79,34.24,2550.0,67.0,OK,,2026-12-26T07:03:18Z
+S8T__denoise_light__unet2d__N2,2,denoise_light,unet2d,2,32,1024,9.109,5.5319,185.11,0.11,2295.0,80.0,OK,,2026-12-26T07:03:25Z
+S8T__denoise_light__vit_b_16__N2,1,denoise_light,vit_b_16,2,32,1024,9.109,4.0037,255.77,34.26,2550.0,70.0,OK,,2026-12-26T07:03:30Z
+S8T__denoise_light__resnet50__N2,3,denoise_light,resnet50,2,32,1024,9.109,3.9388,259.97,71.03,1425.0,61.0,OK,,2026-12-26T07:03:35Z
+S8T__denoise_light__vit_b_16__N2,2,denoise_light,vit_b_16,2,32,1024,9.109,4.0109,255.3,35.43,2550.0,69.0,OK,,2026-12-26T07:03:40Z
+S8T__denoise_light__resnet50__N2,2,denoise_light,resnet50,2,32,1024,9.109,4.0219,254.61,71.59,1755.0,61.0,OK,,2026-12-26T07:03:45Z
+S8T__denoise_light__unet2d__N2,1,denoise_light,unet2d,2,32,1024,9.109,5.5275,185.25,0.11,2295.0,81.0,OK,,2026-12-26T07:03:52Z
+S8T__denoise_light__unet2d__N6,1,denoise_light,unet2d,6,32,1024,27.295,5.5343,185.03,0.11,2295.0,78.0,OK,,2026-12-26T07:04:27Z
+S8T__denoise_light__unet2d__N6,3,denoise_light,unet2d,6,32,1024,27.295,5.5372,184.93,0.12,2295.0,79.0,OK,,2026-12-26T07:04:35Z
+S8T__denoise_light__vit_b_16__N6,3,denoise_light,vit_b_16,6,32,1024,27.295,2.6796,382.15,0.26,2295.0,85.0,OK,,2026-12-26T07:04:40Z
+S8T__denoise_light__unet2d__N6,2,denoise_light,unet2d,6,32,1024,27.295,5.5414,184.79,0.11,2295.0,78.0,OK,,2026-12-26T07:04:50Z
+S8T__denoise_light__vit_b_16__N6,2,denoise_light,vit_b_16,6,32,1024,27.295,2.7018,379.0,0.25,2205.0,85.0,OK,,2026-12-26T07:04:54Z
+S8T__denoise_light__resnet50__N6,2,denoise_light,resnet50,6,32,1024,27.295,1.7955,570.31,42.53,2550.0,67.0,OK,,2026-12-26T07:04:59Z
+S8T__denoise_light__resnet50__N6,3,denoise_light,resnet50,6,32,1024,27.295,1.7757,576.67,42.41,2550.0,67.0,OK,,2026-12-26T07:05:02Z
+S8T__denoise_light__resnet50__N6,1,denoise_light,resnet50,6,32,1024,27.295,1.7587,582.23,41.55,2550.0,68.0,OK,,2026-12-26T07:05:05Z
+S8T__denoise_light__vit_b_16__N6,1,denoise_light,vit_b_16,6,32,1024,27.295,2.7036,378.75,0.25,2265.0,79.0,OK,,2026-12-26T07:05:10Z
+S8T__denoise_heavy__vit_b_16__N8,1,denoise_heavy,vit_b_16,8,32,1024,36.623,2.8832,355.16,7.68,2565.0,63.0,OK,,2026-12-26T07:05:53Z
+S8T__denoise_heavy__unet2d__N8,3,denoise_heavy,unet2d,8,32,1024,36.623,5.5475,184.59,0.13,2550.0,69.0,OK,,2026-12-26T07:06:02Z
+S8T__denoise_heavy__unet2d__N8,2,denoise_heavy,unet2d,8,32,1024,36.623,5.5414,184.79,0.13,2550.0,71.0,OK,,2026-12-26T07:06:12Z
+S8T__denoise_heavy__resnet50__N8,3,denoise_heavy,resnet50,8,32,1024,36.623,3.2705,313.1,69.24,2550.0,65.0,OK,,2026-12-26T07:06:18Z
+S8T__denoise_heavy__vit_b_16__N8,2,denoise_heavy,vit_b_16,8,32,1024,36.623,3.229,317.12,17.73,2550.0,68.0,OK,,2026-12-26T07:06:25Z
+S8T__denoise_heavy__resnet50__N8,2,denoise_heavy,resnet50,8,32,1024,36.623,3.2475,315.32,68.66,2565.0,66.0,OK,,2026-12-26T07:06:31Z
+S8T__denoise_heavy__vit_b_16__N8,3,denoise_heavy,vit_b_16,8,32,1024,36.623,3.4127,300.06,22.07,2550.0,68.0,OK,,2026-12-26T07:06:38Z
+S8T__denoise_heavy__unet2d__N8,1,denoise_heavy,unet2d,8,32,1024,36.623,5.5414,184.79,0.14,2550.0,74.0,OK,,2026-12-26T07:06:48Z
+S8T__denoise_heavy__resnet50__N8,1,denoise_heavy,resnet50,8,32,1024,36.623,3.3107,309.3,69.19,2565.0,67.0,OK,,2026-12-26T07:06:54Z
+S8T__denoise_light__vit_b_16__N8,1,denoise_light,vit_b_16,8,32,1024,36.641,2.6772,382.49,0.27,2295.0,82.0,OK,,2026-12-26T07:07:36Z
+S8T__denoise_light__unet2d__N8,3,denoise_light,unet2d,8,32,1024,36.641,5.5319,185.11,0.11,2295.0,78.0,OK,,2026-12-26T07:07:47Z
+S8T__denoise_light__unet2d__N8,2,denoise_light,unet2d,8,32,1024,36.641,5.5272,185.27,0.11,2295.0,82.0,OK,,2026-12-26T07:07:56Z
+S8T__denoise_light__resnet50__N8,3,denoise_light,resnet50,8,32,1024,36.641,1.4444,708.94,27.38,2550.0,67.0,OK,,2026-12-26T07:08:01Z
+S8T__denoise_light__vit_b_16__N8,2,denoise_light,vit_b_16,8,32,1024,36.641,2.7015,379.05,0.25,2085.0,83.0,OK,,2026-12-26T07:08:06Z
+S8T__denoise_light__resnet50__N8,2,denoise_light,resnet50,8,32,1024,36.641,1.25,819.23,14.69,2550.0,66.0,OK,,2026-12-26T07:08:11Z
+S8T__denoise_light__vit_b_16__N8,3,denoise_light,vit_b_16,8,32,1024,36.641,2.7257,375.69,0.25,2295.0,78.0,OK,,2026-12-26T07:08:15Z
+S8T__denoise_light__unet2d__N8,1,denoise_light,unet2d,8,32,1024,36.641,5.5374,184.92,0.12,2295.0,82.0,OK,,2026-12-26T07:08:24Z
+S8T__denoise_light__resnet50__N8,1,denoise_light,resnet50,8,32,1024,36.641,1.4741,694.65,29.66,2550.0,68.0,OK,,2026-12-26T07:08:29Z
+S8T__denoise_light__unet2d__N1,1,denoise_light,unet2d,1,32,1024,5.051,7.4817,136.87,27.03,2550.0,70.0,OK,,2026-12-26T07:08:43Z
+S8T__denoise_light__resnet50__N1,3,denoise_light,resnet50,1,32,1024,5.051,7.3186,139.92,72.88,735.0,60.0,OK,,2026-12-26T07:08:52Z
+S8T__denoise_light__resnet50__N1,2,denoise_light,resnet50,1,32,1024,5.051,7.162,142.98,65.28,720.0,58.0,OK,,2026-12-26T07:09:00Z
+S8T__denoise_light__unet2d__N1,3,denoise_light,unet2d,1,32,1024,5.051,6.9164,148.05,20.94,2400.0,68.0,OK,,2026-12-26T07:09:08Z
+S8T__denoise_light__vit_b_16__N1,2,denoise_light,vit_b_16,1,32,1024,5.051,7.2386,141.46,65.34,2430.0,69.0,OK,,2026-12-26T07:09:16Z
+S8T__denoise_light__vit_b_16__N1,3,denoise_light,vit_b_16,1,32,1024,5.051,7.2784,140.69,64.66,2280.0,69.0,OK,,2026-12-26T07:09:24Z
+S8T__denoise_light__unet2d__N1,2,denoise_light,unet2d,1,32,1024,5.051,7.4152,138.09,26.1,2475.0,77.0,OK,,2026-12-26T07:09:32Z
+S8T__denoise_light__resnet50__N1,1,denoise_light,resnet50,1,32,1024,5.051,7.4461,137.52,73.21,780.0,59.0,OK,,2026-12-26T07:09:41Z
+S8T__denoise_light__vit_b_16__N1,1,denoise_light,vit_b_16,1,32,1024,5.051,7.2515,141.21,65.24,2550.0,69.0,OK,,2026-12-26T07:09:49Z
+S8T__denoise_heavy__resnet50__N12,1,denoise_heavy,resnet50,12,32,,,,,,,,ERROR,no progress for 300 s,2026-12-26T07:28:54Z
+S8T__denoise_heavy__resnet50__N12,2,denoise_heavy,resnet50,12,32,,,,,,,,ERROR,no progress for 300 s,2026-12-26T07:28:54Z
+S8T__denoise_heavy__resnet50__N12,3,denoise_heavy,resnet50,12,32,,,,,,,,ERROR,no progress for 300 s,2026-12-26T07:28:54Z
+S8T__denoise_heavy__vit_b_16__N12,1,denoise_heavy,vit_b_16,12,32,,,,,,,,ERROR,no progress for 300 s,2026-12-26T07:28:54Z
+S8T__denoise_heavy__vit_b_16__N12,2,denoise_heavy,vit_b_16,12,32,,,,,,,,ERROR,no progress for 300 s,2026-12-26T07:28:54Z
+S8T__denoise_heavy__vit_b_16__N12,3,denoise_heavy,vit_b_16,12,32,,,,,,,,ERROR,no progress for 300 s,2026-12-26T07:28:54Z
+S8T__denoise_heavy__unet2d__N12,1,denoise_heavy,unet2d,12,32,,,,,,,,ERROR,no progress for 300 s,2026-12-26T07:28:54Z
+S8T__denoise_heavy__unet2d__N12,2,denoise_heavy,unet2d,12,32,,,,,,,,ERROR,no progress for 300 s,2026-12-26T07:28:54Z
+S8T__denoise_heavy__unet2d__N12,3,denoise_heavy,unet2d,12,32,,,,,,,,ERROR,no progress for 300 s,2026-12-26T07:28:54Z
+S8T__denoise_heavy__unet2d__N6,1,denoise_heavy,unet2d,6,32,1024,25.498,5.1611,198.41,0.13,2565.0,58.0,OK,,2026-12-26T07:29:34Z
+S8T__denoise_heavy__unet2d__N6,3,denoise_heavy,unet2d,6,32,1024,25.498,5.2019,196.85,0.13,2565.0,60.0,OK,,2026-12-26T07:29:42Z
+S8T__denoise_heavy__vit_b_16__N6,3,denoise_heavy,vit_b_16,6,32,1024,25.498,3.2924,311.02,23.29,2565.0,58.0,OK,,2026-12-26T07:29:48Z
+S8T__denoise_heavy__unet2d__N6,2,denoise_heavy,unet2d,6,32,1024,25.498,5.3471,191.5,0.12,2550.0,67.0,OK,,2026-12-26T07:29:56Z
+S8T__denoise_heavy__vit_b_16__N6,2,denoise_heavy,vit_b_16,6,32,1024,25.498,3.4516,296.67,25.04,2565.0,60.0,OK,,2026-12-26T07:30:02Z
+S8T__denoise_heavy__resnet50__N6,2,denoise_heavy,resnet50,6,32,1024,25.498,3.5455,288.82,72.08,2565.0,58.0,OK,,2026-12-26T07:30:08Z
+S8T__denoise_heavy__resnet50__N6,3,denoise_heavy,resnet50,6,32,1024,25.498,3.7864,270.44,73.92,2565.0,58.0,OK,,2026-12-26T07:30:15Z
+S8T__denoise_heavy__resnet50__N6,1,denoise_heavy,resnet50,6,32,1024,25.498,3.5741,286.51,72.48,2565.0,59.0,OK,,2026-12-26T07:30:21Z
+S8T__denoise_heavy__vit_b_16__N6,1,denoise_heavy,vit_b_16,6,32,1024,25.498,3.5965,284.72,29.44,2565.0,62.0,OK,,2026-12-26T07:30:27Z
+S8T__denoise_light__resnet50__N12,1,denoise_light,resnet50,12,32,,,,,,,,ERROR,no progress for 300 s,2026-12-26T07:35:28Z
+S8T__denoise_light__resnet50__N12,2,denoise_light,resnet50,12,32,,,,,,,,ERROR,no progress for 300 s,2026-12-26T07:35:28Z
+S8T__denoise_light__resnet50__N12,3,denoise_light,resnet50,12,32,,,,,,,,ERROR,no progress for 300 s,2026-12-26T07:35:28Z
+S8T__denoise_light__vit_b_16__N12,1,denoise_light,vit_b_16,12,32,,,,,,,,ERROR,no progress for 300 s,2026-12-26T07:35:28Z
+S8T__denoise_light__vit_b_16__N12,2,denoise_light,vit_b_16,12,32,,,,,,,,ERROR,no progress for 300 s,2026-12-26T07:35:28Z
+S8T__denoise_light__vit_b_16__N12,3,denoise_light,vit_b_16,12,32,,,,,,,,ERROR,no progress for 300 s,2026-12-26T07:35:28Z
+S8T__denoise_light__unet2d__N12,1,denoise_light,unet2d,12,32,,,,,,,,ERROR,no progress for 300 s,2026-12-26T07:35:28Z
+S8T__denoise_light__unet2d__N12,2,denoise_light,unet2d,12,32,,,,,,,,ERROR,no progress for 300 s,2026-12-26T07:35:28Z
+S8T__denoise_light__unet2d__N12,3,denoise_light,unet2d,12,32,,,,,,,,ERROR,no progress for 300 s,2026-12-26T07:35:28Z
+S8T__denoise_heavy__unet2d__N4,2,denoise_heavy,unet2d,4,32,1024,17.295,5.1569,198.57,0.11,2565.0,58.0,OK,,2026-12-26T07:35:59Z
+S8T__denoise_heavy__resnet50__N4,3,denoise_heavy,resnet50,4,32,1024,17.295,4.098,249.88,75.91,2565.0,51.0,OK,,2026-12-26T07:36:06Z
+S8T__denoise_heavy__vit_b_16__N4,1,denoise_heavy,vit_b_16,4,32,1024,17.295,4.1615,246.07,41.13,2565.0,56.0,OK,,2026-12-26T07:36:12Z
+S8T__denoise_heavy__resnet50__N4,2,denoise_heavy,resnet50,4,32,1024,17.295,4.2782,239.35,76.96,2565.0,54.0,OK,,2026-12-26T07:36:18Z
+S8T__denoise_heavy__unet2d__N4,3,denoise_heavy,unet2d,4,32,1024,17.295,5.2613,194.63,0.14,2550.0,63.0,OK,,2026-12-26T07:36:26Z
+S8T__denoise_heavy__unet2d__N4,1,denoise_heavy,unet2d,4,32,1024,17.295,5.3605,191.03,0.13,2445.0,67.0,OK,,2026-12-26T07:36:33Z
+S8T__denoise_heavy__vit_b_16__N4,3,denoise_heavy,vit_b_16,4,32,1024,17.295,4.3544,235.17,42.97,2565.0,61.0,OK,,2026-12-26T07:36:40Z
+S8T__denoise_heavy__vit_b_16__N4,2,denoise_heavy,vit_b_16,4,32,1024,17.295,4.4171,231.83,43.46,2565.0,61.0,OK,,2026-12-26T07:36:47Z
+S8T__denoise_heavy__resnet50__N4,1,denoise_heavy,resnet50,4,32,1024,17.295,4.4459,230.32,77.83,2565.0,59.0,OK,,2026-12-26T07:36:53Z
+S8T__denoise_light__unet2d__N4,2,denoise_light,unet2d,4,32,1024,17.367,5.3483,191.46,0.11,2325.0,75.0,OK,,2026-12-26T07:37:25Z
+S8T__denoise_light__resnet50__N4,3,denoise_light,resnet50,4,32,1024,17.367,2.1112,485.03,53.29,2565.0,65.0,OK,,2026-12-26T07:37:28Z
+S8T__denoise_light__vit_b_16__N4,1,denoise_light,vit_b_16,4,32,1024,17.367,2.6365,388.4,0.25,2295.0,80.0,OK,,2026-12-26T07:37:32Z
+S8T__denoise_light__resnet50__N4,2,denoise_light,resnet50,4,32,1024,17.367,2.0714,494.34,52.25,2565.0,63.0,OK,,2026-12-26T07:37:35Z
+S8T__denoise_light__unet2d__N4,3,denoise_light,unet2d,4,32,1024,17.367,5.4582,187.61,0.11,2295.0,76.0,OK,,2026-12-26T07:37:42Z
+S8T__denoise_light__unet2d__N4,1,denoise_light,unet2d,4,32,1024,17.367,5.4637,187.42,0.12,2295.0,78.0,OK,,2026-12-26T07:37:49Z
+S8T__denoise_light__vit_b_16__N4,3,denoise_light,vit_b_16,4,32,1024,17.367,2.6388,388.05,0.27,2295.0,75.0,OK,,2026-12-26T07:37:53Z
+S8T__denoise_light__vit_b_16__N4,2,denoise_light,vit_b_16,4,32,1024,17.367,2.6422,387.55,0.3,2460.0,81.0,OK,,2026-12-26T07:37:57Z
+S8T__denoise_light__resnet50__N4,1,denoise_light,resnet50,4,32,1024,17.367,2.0606,496.94,51.27,2550.0,65.0,OK,,2026-12-26T07:38:02Z
+S8T__denoise_heavy__unet2d__N1,1,denoise_heavy,unet2d,1,32,1024,4.737,14.9583,68.46,65.49,2565.0,63.0,OK,,2026-12-26T07:38:30Z
+S8T__denoise_heavy__resnet50__N1,3,denoise_heavy,resnet50,1,32,1024,4.737,14.8566,68.93,83.16,675.0,54.0,OK,,2026-12-26T07:38:47Z
+S8T__denoise_heavy__resnet50__N1,2,denoise_heavy,resnet50,1,32,1024,4.737,14.5766,70.25,81.91,645.0,52.0,OK,,2026-12-26T07:39:03Z
+S8T__denoise_heavy__unet2d__N1,3,denoise_heavy,unet2d,1,32,1024,4.737,14.3891,71.16,64.15,2565.0,60.0,OK,,2026-12-26T07:39:20Z
+S8T__denoise_heavy__vit_b_16__N1,2,denoise_heavy,vit_b_16,1,32,1024,4.737,14.9069,68.69,81.98,2250.0,57.0,OK,,2026-12-26T07:39:36Z
+S8T__denoise_heavy__vit_b_16__N1,3,denoise_heavy,vit_b_16,1,32,1024,4.737,14.9095,68.68,82.19,1800.0,56.0,OK,,2026-12-26T07:39:53Z
+S8T__denoise_heavy__unet2d__N1,2,denoise_heavy,unet2d,1,32,1024,4.737,14.8739,68.85,65.33,2565.0,61.0,OK,,2026-12-26T07:40:10Z
+S8T__denoise_heavy__resnet50__N1,1,denoise_heavy,resnet50,1,32,1024,4.737,15.0578,68.0,83.02,675.0,52.0,OK,,2026-12-26T07:40:27Z
+S8T__denoise_heavy__vit_b_16__N1,1,denoise_heavy,vit_b_16,1,32,1024,4.737,14.7346,69.5,82.05,2370.0,56.0,OK,,2026-12-26T07:40:43Z

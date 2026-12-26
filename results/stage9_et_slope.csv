@@ -1,0 +1,6 @@
+curve,levels,efficiency_pct,et_slope_upto8,et_slope_all_levels,scale_coverage_of_6_levels,source
+threads (light),1 2 4 8 16,100.0 90.9 75.1 32.7 13.5,-21.78,-23.11,0.83,stage9_scaling
+processes (light),1 2 4 8 16,100.0 89.5 76.2 57.6 37.4,-14.06,-15.7,0.83,stage9_scaling
+C++/OpenMP (light),1 2 4 8,100.0 92.0 82.5 64.6,-11.56,-11.56,0.67,stage1_cpu
+"ResNet-50 DataLoader, denoise_light",1 2 4 8,100.0 92.9 88.3 63.3,-11.46,-11.46,0.67,stage8_tuner_sweep
+"ResNet-50 DataLoader, denoise_heavy",1 2 4 8,100.0 91.6 86.8 56.8,-13.45,-13.45,0.67,stage8_tuner_sweep

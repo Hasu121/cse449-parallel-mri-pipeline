@@ -17,6 +17,7 @@ os.environ.setdefault("MKL_NUM_THREADS", "1")
 
 import numpy as np
 
+from src.denoise import DENOISE_LEVELS, preprocess_with_denoise
 from src.preprocess import (
     CROP_SIZE,
     apply_process_affinity,
@@ -114,7 +115,11 @@ def shm_ring_producer_loop(
             slot_tensor = ring_data[slot_id]
             slot_ids = ring_ids[slot_id]
             for pos, (item_id, path_str) in enumerate(items):
-                slot_tensor[pos] = preprocess_file_path(path_str, unbuffered=unbuffered)
+                slot_tensor[pos] = (
+                    preprocess_with_denoise(path_str, storage_mode)
+                    if storage_mode in DENOISE_LEVELS
+                    else preprocess_file_path(path_str, unbuffered=unbuffered)
+                )
                 slot_ids[pos] = int(item_id)
 
             # 4. Publish filled slot to bounded ready_q

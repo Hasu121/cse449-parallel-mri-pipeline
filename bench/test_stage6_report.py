@@ -40,9 +40,9 @@ def test_all_referenced_svgs_resolve_on_disk() -> None:
             assert target.is_file() and target.stat().st_size > 1000, f"Broken SVG link in {doc.name}: {rel}"
             referenced.add(target.name)
 
-    # Confirm all 21 workspace SVGs are mapped in the presentation + report deliverables
+    # Confirm all 23 workspace SVGs are mapped in the presentation + report deliverables
     all_svgs = {p.name for p in FIG_DIR.glob("*.svg")}
-    assert len(all_svgs) == 21, f"Expected 21 SVGs in figures/, found {len(all_svgs)}"
+    assert len(all_svgs) == 23, f"Expected 23 SVGs in figures/, found {len(all_svgs)}"
     missing_from_docs = all_svgs - referenced
     assert not missing_from_docs, f"Unmapped SVGs missing from report/slides: {sorted(missing_from_docs)}"
 

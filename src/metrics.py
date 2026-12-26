@@ -89,24 +89,28 @@ def summarize_repeats(values: Sequence[float]) -> dict[str, float]:
     }
 
 
-def compute_bahbouh_rue(*args, **kwargs) -> float:
-    """Placeholder hook for Bahbouh & Ahmad (APPLIED/PODC 2025) Resource Utilization Efficiency (RUE).
+def compute_bahbouh_rue(
+    images_per_s: float, flops_per_image: float, peak_flops: float, peak_memory_mb: float, total_memory_mb: float
+) -> dict[str, float]:
+    """Resource Utilization Efficiency, Bahbouh & Ahmad (2025), eq. 8 and 9, as fractions.
 
-    Hard Rule 6 (Zero Silent Assumptions): Intentionally unimplemented until exact equations are
-    verified verbatim from the Bahbouh & Ahmad (2025) PDF.
+    RUE_compute = achieved FLOP/s / theoretical peak FLOP/s; RUE_memory = peak memory used / total memory.
+    The paper normalises to the smallest partition that fits the task (such as a MIG slice). A laptop GPU
+    cannot be partitioned, so here the partition is the whole GPU.
     """
-    raise NotImplementedError(
-        "Hard Rule 6: Extract exact RUE formula from Bahbouh & Ahmad (APPLIED/PODC 2025) PDF before implementing."
-    )
+    if min(images_per_s, flops_per_image, peak_flops, peak_memory_mb, total_memory_mb) <= 0:
+        raise ValueError("all inputs must be positive")
+    return {"compute": images_per_s * flops_per_image / peak_flops, "memory": peak_memory_mb / total_memory_mb}
 
 
-def compute_bahbouh_et_slope(*args, **kwargs) -> float:
-    """Placeholder hook for Bahbouh & Ahmad (APPLIED/PODC 2025) ET_slope scalability metric.
+def compute_bahbouh_et_slope(workers: Sequence[int], rates: Sequence[float]) -> float:
+    """Efficiency-trend slope, Bahbouh & Ahmad (2025), section 4.4: percentage points per doubling.
 
-    Hard Rule 6 (Zero Silent Assumptions): Intentionally unimplemented until exact equations are
-    verified verbatim from the Bahbouh & Ahmad (2025) PDF.
+    Linear regression of strong-scaling efficiency (%) on scale level, where levels are 1, 2, 4, 8, ...
+    The paper's Figure 3b (slope -11.94) is reproduced only when levels are equally spaced, that is,
+    log2(workers). The first entry must be the 1-worker rate. Closer to zero is better.
     """
-    raise NotImplementedError(
-        "Hard Rule 6: Extract exact ET_slope formula from Bahbouh & Ahmad (APPLIED/PODC 2025) PDF before implementing."
-    )
-
+    w, r = np.asarray(workers, dtype=float), np.asarray(rates, dtype=float)
+    if len(w) < 2 or len(w) != len(r) or w[0] != 1 or (r <= 0).any():
+        raise ValueError("need matching workers and positive rates, starting at 1 worker")
+    return float(np.polyfit(np.log2(w), 100 * r / (r[0] * w), 1)[0])

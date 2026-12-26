@@ -125,8 +125,8 @@ def build_stage1_section() -> str:
         rows_diag.append([f"IPC `processes` `N=6` `chunk={int(cs)}`", "—", _fmt(float(grp["steady_state_ips"].median())), "Windows spawn IPC"])
 
     sub_f = ok.loc[ok["sub_sweep"] == "F_storage_tiers"]
-    for (bk, sm), grp in sub_f.groupby(["backend", "storage_mode"]):
-        rows_diag.append([f"Storage `{bk}` `{sm}`", "—", _fmt(float(grp["steady_state_ips"].median())), f"N={int(grp['n_workers'].iloc[0])}"])
+    for (bk, nw, sm), grp in sub_f.groupby(["backend", "n_workers", "storage_mode"]):
+        rows_diag.append([f"Storage `{bk}` `N={int(nw)}` `{sm}`", "—", _fmt(float(grp["steady_state_ips"].median())), "Storage tier"])
 
     return (
         "## Table 1: Stage 1 — L1 CPU Data Parallelism (`300 / 300` `OK`)\n"
@@ -191,9 +191,9 @@ def build_stage2_section() -> str:
         ])
 
     sub_c = ok.loc[ok["sub_sweep"] == "C_storage_and_affinity"]
-    for (sm, af, nw), grp in sub_c.groupby(["storage_mode", "affinity_mode", "n_workers"]):
+    for (pl, sm, af, nw), grp in sub_c.groupby(["pipeline", "storage_mode", "affinity_mode", "n_workers"]):
         rows_bc.append([
-            f"Storage `{sm}` `{af}` `N={int(nw)}`",
+            f"Storage `{pl}` `{sm}` `{af}` `N={int(nw)}`",
             _fmt(float(grp["steady_state_ips"].median())),
             f"p95={float(grp['p95_batch_ms'].median()):.2f} ms",
             f"Idle={float(grp['gpu_idle_pct'].median()):.2f}%",
@@ -396,19 +396,100 @@ def build_stage5_and_6_5_clinical_section() -> str:
     )
 
 
+def build_stage8_section() -> str:
+    a = pd.read_csv(RESULTS_DIR / "stage8_affinity.csv")
+    o = pd.read_csv(RESULTS_DIR / "stage8_overlap.csv")
+    p = pd.read_csv(RESULTS_DIR / "stage8_tuner_predictions.csv")
+    t = pd.read_csv(RESULTS_DIR / "stage8_tuner_sweep.csv")
+    j = pd.read_csv(RESULTS_DIR / "stage8_jobsize.csv")
+    r = pd.read_csv(RESULTS_DIR / "stage8_robustness_paired.csv")
+    f = pd.read_csv(RESULTS_DIR / "stage8_test_5fold.csv")
+    c = pd.read_csv(RESULTS_DIR / "stage8_cascade_measured.csv")
+
+    def spread(g: pd.Series) -> str:
+        return f"{g.median():,.1f} ({g.min():,.1f} to {g.max():,.1f})"
+
+    g8 = pd.read_csv(RESULTS_DIR / "stage8_ring.csv")
+    rows_g = [[k[0], k[1], len(g), spread(g["steady_state_ips"]), f"{g['startup_s'].median():.2f}"] for k, g in g8.groupby(["level", "n_workers"])]
+    rows_a = [[f"`{k[0]}`", k[1], k[2], len(g), spread(g)] for k, g in a.groupby(["backend", "n_workers", "affinity_mode"])["steady_state_ips"]]
+    rows_o = [[f"`{k}`", len(g), spread(g["steady_state_ips"]), f"{g['mean_h2d_ms'].median():.2f}", f"{g['mean_gpu_ms'].median():.2f}"] for k, g in o.groupby("transfer_mode")]
+    obs = t.loc[t["status"] == "OK"].groupby(["level", "model", "n_workers"])["steady_state_ips"].median().unstack()
+    rows_t = []
+    for (lv, m), row in obs.iterrows():
+        star = int(p.loc[(p["level"] == lv) & (p["model"] == m), "n_star"].iloc[0])
+        rows_t.append([lv, f"`{m}`", star, int(row.idxmax()), f"{100 * (1 - row[star] / row.max()):.1f}%" if star in row.index else "could not run", f"{100 * (1 - row[1] / row.max()):.1f}%"]
+                      + [_fmt(v) for v in row])
+    piv = j.pivot(index="policy", columns="job_images", values="mean_regret_pct")
+    rows_j = [[f"`{k}`"] + [f"{v:.1f}%" for v in row] for k, row in piv.iterrows()]
+    rows_r = [[x.condition, x.n, f"{100 * x.resnet_f1:.2f}", f"{100 * x.vit_f1:.2f}", f"{x.vit_minus_resnet_pp:+.2f} [{x.ci95_lo:+.2f}, {x.ci95_hi:+.2f}]",
+               f"{x.fold_gap_min:+.1f} to {x.fold_gap_max:+.1f}", f"{x.mcnemar_p:.1e}"] for x in r.itertuples()]
+    rows_f = [[x.subset, x.system, x.n_images, f"{x.f1_mean_5folds:.2f} ± {x.f1_std:.2f}", f"{x.f1_min:.2f} to {x.f1_max:.2f}",
+               "" if pd.isna(x.escalated_pct) else f"{x.escalated_pct:.1f}%"] for x in f.itertuples()]
+    rows_c = [[k[0], k[1], len(g), spread(g["ips"]), f"{g['escalated_pct'].median():.1f}%"] for k, g in c.groupby(["input_set", "system"])]
+    return (
+        "## Table 6: Session 8 — Re-tests and Corrections\n"
+        "- **Source:** `results/stage8_*.csv`. Throughput cells are median (min to max) in img/s.\n\n"
+        "### 6A. CPU scaling with every worker ready before timing\n" + _md_table(["Backend", "N", "Affinity", "Repeats", "img/s"], rows_a)
+        + "\n\n### 6B. Transfer overlap, interleaved after a 20 s soak (`ResNet-50`, `B=32`, FP16)\n"
+        + _md_table(["Mode", "Repeats", "img/s", "H2D ms", "GPU ms"], rows_o)
+        + "\n\n### 6C. Auto-Tuner on the CPU-heavy denoising workload (`B=32`)\n"
+        + _md_table(["Level", "Model", "Tuner N*", "Best N", "Tuner loss", "Fixed N=1 loss"] + [f"N={n}" for n in obs.columns], rows_t)
+        + f"\n\n`DataLoader` runs logged as ERROR at N=12: {int((t['status'] == 'ERROR').sum())} of {int((t['n_workers'] == 12).sum())}. Ring buffer, `ResNet-50`:\n\n"
+        + _md_table(["Level", "N", "Repeats", "Ring img/s", "Start-up s"], rows_g)
+        + "\n\n### 6D. Mean extra time vs the best choice, by job size (start-up included, Stage 4 data)\n"
+        + _md_table(["Policy"] + [f"{n:,} images" for n in piv.columns], rows_j)
+        + "\n\n### 6E. Paired robustness: both models scored on the same unseen images\n"
+        + _md_table(["Condition", "n", "ResNet-50 F1", "ViT-B/16 F1", "Gap pp [95% CI]", "Gap range over folds", "McNemar p"], rows_r)
+        + "\n\n### 6F. Five fold models (mean ± SD of Macro-F1), cascade threshold chosen on out-of-fold data\n"
+        + _md_table(["Subset", "System", "n", "Macro-F1", "Range", "Escalated"], rows_f)
+        + "\n\n### 6G. Measured end-to-end throughput (1,024 images, one worker)\n"
+        + _md_table(["Input", "System", "Repeats", "img/s", "Escalated"], rows_c)
+    )
+
+
+def build_stage9_section() -> str:
+    e = pd.read_csv(RESULTS_DIR / "stage9_et_slope.csv")
+    u = pd.read_csv(RESULTS_DIR / "stage9_rue.csv")
+    u = u[(u.batch_size == 32)]
+    p = pd.read_csv(RESULTS_DIR / "stage9_tuner_predictions.csv").drop_duplicates("model").set_index("model")
+    t = pd.read_csv(RESULTS_DIR / "stage9_tuner_sweep.csv")
+    med = t[t.status == "OK"].groupby(["model", "n_workers"])["steady_state_ips"].median().unstack()
+    rows_t = []
+    for m, row in med.iterrows():
+        cell = lambda n: f"{n} ({100 * (1 - row[n] / row.max()):.1f}%)" if n in row.index else f"{n} (could not run)"
+        rows_t.append([f"`{m}`", cell(p.loc[m, "n_star_old"]), cell(p.loc[m, "n_star_capped"]), int(row.idxmax()), *[f"{v:,.1f}" for v in row]])
+    errs = t[t.status == "ERROR"].groupby("n_workers").size().to_dict()
+    return (
+        "## Table 7: Session 9 — Bahbouh & Ahmad (2025) Metrics and Memory-Aware Tuner\n"
+        "- **Source:** `results/stage9_*.csv`\n\n### 7A. ET_slope (percentage points of efficiency per doubling of workers)\n"
+        + _md_table(["Curve", "Levels", "Efficiency %", "Up to 8", "All levels", "Source"],
+                    [[r.curve, r.levels, r.efficiency_pct, r.et_slope_upto8, r.et_slope_all_levels, f"`{r.source}.csv`"] for r in e.itertuples()])
+        + "\n\n### 7B. RUE at `B=32` (whole GPU as the partition)\n"
+        + _md_table(["Setting", "Model", "K", "Precision", "img/s", "Achieved / peak TFLOPS", "RUE compute", "RUE memory", "Memory source"],
+                    [[r.setting, f"`{r.model}`", r.k_workers, r.precision, f"{r.median_ips:,.1f}", f"{r.achieved_tflops} / {r.peak_tflops}",
+                      f"{r.rue_compute_pct}%", f"{r.rue_memory_pct}%", r.mem_source] for r in u.itertuples()])
+        + f"\n\n### 7C. Tuner with memory limit, `denoise_medium` (limit {p.max_workers.iloc[0]} workers; loss against best N that ran)\n"
+        + _md_table(["Model", "Old rule", "New rule", "Best N", *[f"N={n}" for n in med.columns]], rows_t)
+        + f"\n\nRuns logged as ERROR, by N: {errs}."
+    )
+
+
 def main() -> None:
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     sections = [
         "# Master Traceability Tables — CSE 449 Group 14\n\n"
         "> Auto-generated strictly from locked local workstation `results/*.csv` and `results/*.json` files on disk "
         "(Intel Core i7-13700H 6P+8E/20T, 32 GB RAM, NVIDIA RTX 4060 Laptop 8 GB WDDM, Native Windows 11). "
-        "Zero Colab/synthetic-probe numbers included.\n",
+        "Zero Colab/synthetic-probe numbers included. **Table 6 supersedes** Table 1 for processes beyond N=6, Table 3B for stream overlap, "
+        "Table 5C for the unseen-image gap, and Table 5D for cascade speed and threshold.\n",
         build_stage0_section(),
         build_stage1_section(),
         build_stage2_section(),
         build_stage3_section(),
         build_stage4_and_6_5_autotuner_section(),
         build_stage5_and_6_5_clinical_section(),
+        build_stage8_section(),
+        build_stage9_section(),
     ]
     OUT_MD.write_text("\n\n---\n\n".join(sections) + "\n", encoding="utf-8")
     print(f"[Traceability] Generated {OUT_MD} ({OUT_MD.stat().st_size} bytes, {len(OUT_MD.read_text(encoding='utf-8').splitlines())} lines)")
