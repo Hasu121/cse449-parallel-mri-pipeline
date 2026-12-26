@@ -1,0 +1,70 @@
+{
+  "phash_threshold": 6,
+  "n_train": 5505,
+  "n_train_clusters": 3000,
+  "max_cluster_size": 103,
+  "singleton_clusters": 2108,
+  "phash_edges_le_threshold": 5008,
+  "cross_fold_leaks_verified": 0,
+  "n_test_full": 1092,
+  "n_test_disjoint_d6": 368,
+  "n_test_near_dup_d6": 724,
+  "test_disjoint_class_counts": {
+    "glioma": 152,
+    "meningioma": 97,
+    "no_tumor": 17,
+    "pituitary": 102
+  },
+  "fold_stats": {
+    "fold_0": {
+      "n_images": 1101,
+      "n_clusters": 597,
+      "class_counts": {
+        "glioma": 264,
+        "meningioma": 266,
+        "no_tumor": 282,
+        "pituitary": 289
+      }
+    },
+    "fold_1": {
+      "n_images": 1101,
+      "n_clusters": 599,
+      "class_counts": {
+        "glioma": 264,
+        "meningioma": 267,
+        "no_tumor": 281,
+        "pituitary": 289
+      }
+    },
+    "fold_2": {
+      "n_images": 1101,
+      "n_clusters": 599,
+      "class_counts": {
+        "glioma": 264,
+        "meningioma": 267,
+        "no_tumor": 281,
+        "pituitary": 289
+      }
+    },
+    "fold_3": {
+      "n_images": 1101,
+      "n_clusters": 599,
+      "class_counts": {
+        "glioma": 264,
+        "meningioma": 267,
+        "no_tumor": 281,
+        "pituitary": 289
+      }
+    },
+    "fold_4": {
+      "n_images": 1101,
+      "n_clusters": 606,
+      "class_counts": {
+        "glioma": 265,
+        "meningioma": 266,
+        "no_tumor": 281,
+        "pituitary": 289
+      }
+    }
+  }
+}

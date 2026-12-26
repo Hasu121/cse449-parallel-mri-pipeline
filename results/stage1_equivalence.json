@@ -1,0 +1,16 @@
+{
+  "n_sample_images": 64,
+  "python_serial_vs_threads_max_abs_diff": 0.0,
+  "python_serial_vs_processes_max_abs_diff": 0.0,
+  "cpp_n1_vs_n8_max_abs_diff": 0.0,
+  "cpp_pure_compute_vs_python": {
+    "mean_mae_normalized": 0.02406,
+    "mean_mae_pixel_0_255": 1.1847,
+    "median_per_image_mae_pixel_0_255": 0.1146
+  },
+  "cpp_e2e_stb_vs_python": {
+    "mean_mae_normalized": 0.01981,
+    "mean_mae_pixel_0_255": 0.9754,
+    "median_per_image_mae_pixel_0_255": 0.1189
+  }
+}

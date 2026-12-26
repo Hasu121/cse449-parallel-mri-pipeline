@@ -1,0 +1,132 @@
+{
+  "timestamp_utc": "2026-12-25T20:11:08Z",
+  "n_probe_images": 128,
+  "cpu_calibration_s": 22.414,
+  "gpu_calibration_s": 7.283,
+  "total_calibration_s": 29.88,
+  "cpu_rates_ips": {
+    "1": 1488.83,
+    "2": 3174.56,
+    "4": 5182.92,
+    "6": 4698.18,
+    "8": 3013.2,
+    "12": 1176.03
+  },
+  "h2d_rates_ips": {
+    "1": 19741.39,
+    "8": 20758.73,
+    "32": 20964.65
+  },
+  "gpu_rates_ips": {
+    "resnet50__B1": 211.66,
+    "resnet50__B8": 1201.71,
+    "resnet50__B32": 1094.95,
+    "vit_b_16__B1": 218.41,
+    "vit_b_16__B8": 335.21,
+    "vit_b_16__B32": 423.26,
+    "unet2d__B1": 173.4,
+    "unet2d__B8": 202.06,
+    "unet2d__B32": 200.18
+  },
+  "optimal_picks": {
+    "resnet50__B1": {
+      "model": "resnet50",
+      "batch_size": 1,
+      "optimal_n_95": 1,
+      "optimal_n_98": 1,
+      "pred_ips_at_n95": 209.41,
+      "pred_peak_ips": 209.41,
+      "r_h2d_ips": 19741.39,
+      "r_gpu_ips": 211.66,
+      "r_dev_ips": 209.41
+    },
+    "resnet50__B8": {
+      "model": "resnet50",
+      "batch_size": 8,
+      "optimal_n_95": 1,
+      "optimal_n_98": 1,
+      "pred_ips_at_n95": 1135.95,
+      "pred_peak_ips": 1135.95,
+      "r_h2d_ips": 20758.73,
+      "r_gpu_ips": 1201.71,
+      "r_dev_ips": 1135.95
+    },
+    "resnet50__B32": {
+      "model": "resnet50",
+      "batch_size": 32,
+      "optimal_n_95": 1,
+      "optimal_n_98": 1,
+      "pred_ips_at_n95": 1040.61,
+      "pred_peak_ips": 1040.61,
+      "r_h2d_ips": 20964.65,
+      "r_gpu_ips": 1094.95,
+      "r_dev_ips": 1040.61
+    },
+    "vit_b_16__B1": {
+      "model": "vit_b_16",
+      "batch_size": 1,
+      "optimal_n_95": 1,
+      "optimal_n_98": 1,
+      "pred_ips_at_n95": 216.02,
+      "pred_peak_ips": 216.02,
+      "r_h2d_ips": 19741.39,
+      "r_gpu_ips": 218.41,
+      "r_dev_ips": 216.02
+    },
+    "vit_b_16__B8": {
+      "model": "vit_b_16",
+      "batch_size": 8,
+      "optimal_n_95": 1,
+      "optimal_n_98": 1,
+      "pred_ips_at_n95": 329.88,
+      "pred_peak_ips": 329.88,
+      "r_h2d_ips": 20758.73,
+      "r_gpu_ips": 335.21,
+      "r_dev_ips": 329.88
+    },
+    "vit_b_16__B32": {
+      "model": "vit_b_16",
+      "batch_size": 32,
+      "optimal_n_95": 1,
+      "optimal_n_98": 1,
+      "pred_ips_at_n95": 414.88,
+      "pred_peak_ips": 414.88,
+      "r_h2d_ips": 20964.65,
+      "r_gpu_ips": 423.26,
+      "r_dev_ips": 414.88
+    },
+    "unet2d__B1": {
+      "model": "unet2d",
+      "batch_size": 1,
+      "optimal_n_95": 1,
+      "optimal_n_98": 1,
+      "pred_ips_at_n95": 171.89,
+      "pred_peak_ips": 171.89,
+      "r_h2d_ips": 19741.39,
+      "r_gpu_ips": 173.4,
+      "r_dev_ips": 171.89
+    },
+    "unet2d__B8": {
+      "model": "unet2d",
+      "batch_size": 8,
+      "optimal_n_95": 1,
+      "optimal_n_98": 1,
+      "pred_ips_at_n95": 200.11,
+      "pred_peak_ips": 200.11,
+      "r_h2d_ips": 20758.73,
+      "r_gpu_ips": 202.06,
+      "r_dev_ips": 200.11
+    },
+    "unet2d__B32": {
+      "model": "unet2d",
+      "batch_size": 32,
+      "optimal_n_95": 1,
+      "optimal_n_98": 1,
+      "pred_ips_at_n95": 198.29,
+      "pred_peak_ips": 198.29,
+      "r_h2d_ips": 20964.65,
+      "r_gpu_ips": 200.18,
+      "r_dev_ips": 198.29
+    }
+  }
+}

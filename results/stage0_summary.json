@@ -1,0 +1,542 @@
+{
+  "elapsed_seconds": 68.4,
+  "manifest_path": "data/manifest.csv",
+  "manifest_sha_md5": "162e22c75320a6b7fa831766b4d54888",
+  "counts": {
+    "raw_total": 10936,
+    "corrupt_files": 0,
+    "cross_class_md5_conflicts": 0,
+    "exact_md5_duplicates_removed": 465,
+    "unique_total": 10471,
+    "raw_by_folder": {
+      "Training": 5712,
+      "Blurred Dataset": 1677,
+      "Noisy Dataset": 1677,
+      "Testing": 1311,
+      "Patient Motion Artifact Dataset": 559
+    },
+    "raw_by_split": {
+      "train": 5712,
+      "synthetic_robustness": 3913,
+      "test": 1311
+    },
+    "intra_train_exact_dups": 207,
+    "intra_test_exact_dups": 30,
+    "train_test_shared_unique_md5": 189,
+    "train_test_leaked_test_rows_purged": 216,
+    "synth_exact_md5_shared_with_clean": 0,
+    "unique_by_split": {
+      "train": 5505,
+      "synthetic_robustness": 3874,
+      "test": 1092
+    },
+    "unique_by_degradation": {
+      "clean": 6597,
+      "noisy": 1677,
+      "blurred": 1638,
+      "motion": 559
+    },
+    "unique_by_class": {
+      "no_tumor": 2920,
+      "pituitary": 2671,
+      "meningioma": 2462,
+      "glioma": 2418
+    },
+    "split_degradation_class": [
+      {
+        "split": "synthetic_robustness",
+        "degradation": "blurred",
+        "class_label": "glioma",
+        "count": 342
+      },
+      {
+        "split": "synthetic_robustness",
+        "degradation": "blurred",
+        "class_label": "meningioma",
+        "count": 399
+      },
+      {
+        "split": "synthetic_robustness",
+        "degradation": "blurred",
+        "class_label": "no_tumor",
+        "count": 498
+      },
+      {
+        "split": "synthetic_robustness",
+        "degradation": "blurred",
+        "class_label": "pituitary",
+        "count": 399
+      },
+      {
+        "split": "synthetic_robustness",
+        "degradation": "motion",
+        "class_label": "glioma",
+        "count": 114
+      },
+      {
+        "split": "synthetic_robustness",
+        "degradation": "motion",
+        "class_label": "meningioma",
+        "count": 133
+      },
+      {
+        "split": "synthetic_robustness",
+        "degradation": "motion",
+        "class_label": "no_tumor",
+        "count": 179
+      },
+      {
+        "split": "synthetic_robustness",
+        "degradation": "motion",
+        "class_label": "pituitary",
+        "count": 133
+      },
+      {
+        "split": "synthetic_robustness",
+        "degradation": "noisy",
+        "class_label": "glioma",
+        "count": 342
+      },
+      {
+        "split": "synthetic_robustness",
+        "degradation": "noisy",
+        "class_label": "meningioma",
+        "count": 399
+      },
+      {
+        "split": "synthetic_robustness",
+        "degradation": "noisy",
+        "class_label": "no_tumor",
+        "count": 537
+      },
+      {
+        "split": "synthetic_robustness",
+        "degradation": "noisy",
+        "class_label": "pituitary",
+        "count": 399
+      },
+      {
+        "split": "test",
+        "degradation": "clean",
+        "class_label": "glioma",
+        "count": 299
+      },
+      {
+        "split": "test",
+        "degradation": "clean",
+        "class_label": "meningioma",
+        "count": 198
+      },
+      {
+        "split": "test",
+        "degradation": "clean",
+        "class_label": "no_tumor",
+        "count": 300
+      },
+      {
+        "split": "test",
+        "degradation": "clean",
+        "class_label": "pituitary",
+        "count": 295
+      },
+      {
+        "split": "train",
+        "degradation": "clean",
+        "class_label": "glioma",
+        "count": 1321
+      },
+      {
+        "split": "train",
+        "degradation": "clean",
+        "class_label": "meningioma",
+        "count": 1333
+      },
+      {
+        "split": "train",
+        "degradation": "clean",
+        "class_label": "no_tumor",
+        "count": 1406
+      },
+      {
+        "split": "train",
+        "degradation": "clean",
+        "class_label": "pituitary",
+        "count": 1445
+      }
+    ]
+  },
+  "channels": {
+    "raw_channel_breakdown": [
+      {
+        "raw_folder": "Blurred Dataset",
+        "pil_mode": "RGB",
+        "channels": 3,
+        "count": 1677
+      },
+      {
+        "raw_folder": "Noisy Dataset",
+        "pil_mode": "RGB",
+        "channels": 3,
+        "count": 1677
+      },
+      {
+        "raw_folder": "Patient Motion Artifact Dataset",
+        "pil_mode": "L",
+        "channels": 1,
+        "count": 559
+      },
+      {
+        "raw_folder": "Testing",
+        "pil_mode": "RGB",
+        "channels": 3,
+        "count": 1311
+      },
+      {
+        "raw_folder": "Training",
+        "pil_mode": "RGB",
+        "channels": 3,
+        "count": 5712
+      }
+    ],
+    "unique_channel_breakdown": [
+      {
+        "split": "synthetic_robustness",
+        "degradation": "blurred",
+        "pil_mode": "RGB",
+        "channels": 3,
+        "count": 1638
+      },
+      {
+        "split": "synthetic_robustness",
+        "degradation": "motion",
+        "pil_mode": "L",
+        "channels": 1,
+        "count": 559
+      },
+      {
+        "split": "synthetic_robustness",
+        "degradation": "noisy",
+        "pil_mode": "RGB",
+        "channels": 3,
+        "count": 1677
+      },
+      {
+        "split": "test",
+        "degradation": "clean",
+        "pil_mode": "RGB",
+        "channels": 3,
+        "count": 1092
+      },
+      {
+        "split": "train",
+        "degradation": "clean",
+        "pil_mode": "RGB",
+        "channels": 3,
+        "count": 5505
+      }
+    ]
+  },
+  "dead_black_background": {
+    "primary_definition": "Grayscale pixel intensity <= 10 (uint8 0..255), per-image mean percentage across unique corpus (N=10,471) before vs. after OpenCV brain-contour crop + 224x224 resize",
+    "unique_corpus_all_thresholds": {
+      "le_0": {
+        "per_image_mean_raw_pct": 14.1095,
+        "per_image_mean_crop_pct": 1.8662,
+        "pixel_weighted_raw_pct": 14.1095,
+        "pixel_weighted_crop_pct": 1.8662,
+        "delta_per_image_pp": -12.2433
+      },
+      "le_5": {
+        "per_image_mean_raw_pct": 33.0424,
+        "per_image_mean_crop_pct": 12.686,
+        "pixel_weighted_raw_pct": 33.0424,
+        "pixel_weighted_crop_pct": 12.686,
+        "delta_per_image_pp": -20.3564
+      },
+      "le_10": {
+        "per_image_mean_raw_pct": 40.5257,
+        "per_image_mean_crop_pct": 18.6226,
+        "pixel_weighted_raw_pct": 40.5257,
+        "pixel_weighted_crop_pct": 18.6226,
+        "delta_per_image_pp": -21.9031
+      },
+      "le_15": {
+        "per_image_mean_raw_pct": 43.4698,
+        "per_image_mean_crop_pct": 21.5595,
+        "pixel_weighted_raw_pct": 43.4698,
+        "pixel_weighted_crop_pct": 21.5595,
+        "delta_per_image_pp": -21.9103
+      }
+    },
+    "raw_corpus_all_thresholds": {
+      "le_0": {
+        "per_image_mean_raw_pct": 14.1915,
+        "per_image_mean_crop_pct": 2.0127,
+        "pixel_weighted_raw_pct": 14.1915,
+        "pixel_weighted_crop_pct": 2.0127,
+        "delta_per_image_pp": -12.1788
+      },
+      "le_5": {
+        "per_image_mean_raw_pct": 32.7678,
+        "per_image_mean_crop_pct": 12.6714,
+        "pixel_weighted_raw_pct": 32.7678,
+        "pixel_weighted_crop_pct": 12.6714,
+        "delta_per_image_pp": -20.0964
+      },
+      "le_10": {
+        "per_image_mean_raw_pct": 40.1763,
+        "per_image_mean_crop_pct": 18.5314,
+        "pixel_weighted_raw_pct": 40.1763,
+        "pixel_weighted_crop_pct": 18.5314,
+        "delta_per_image_pp": -21.6449
+      },
+      "le_15": {
+        "per_image_mean_raw_pct": 43.1636,
+        "per_image_mean_crop_pct": 21.4971,
+        "pixel_weighted_raw_pct": 43.1636,
+        "pixel_weighted_crop_pct": 21.4971,
+        "delta_per_image_pp": -21.6665
+      }
+    },
+    "unique_clean_bt_only_all_thresholds": {
+      "le_0": {
+        "per_image_mean_raw_pct": 14.6489,
+        "per_image_mean_crop_pct": 1.8488,
+        "pixel_weighted_raw_pct": 14.6489,
+        "pixel_weighted_crop_pct": 1.8488,
+        "delta_per_image_pp": -12.8001
+      },
+      "le_5": {
+        "per_image_mean_raw_pct": 33.4145,
+        "per_image_mean_crop_pct": 12.7952,
+        "pixel_weighted_raw_pct": 33.4145,
+        "pixel_weighted_crop_pct": 12.7952,
+        "delta_per_image_pp": -20.6193
+      },
+      "le_10": {
+        "per_image_mean_raw_pct": 41.2975,
+        "per_image_mean_crop_pct": 18.985,
+        "pixel_weighted_raw_pct": 41.2975,
+        "pixel_weighted_crop_pct": 18.985,
+        "delta_per_image_pp": -22.3125
+      },
+      "le_15": {
+        "per_image_mean_raw_pct": 44.0812,
+        "per_image_mean_crop_pct": 21.7122,
+        "pixel_weighted_raw_pct": 44.0812,
+        "pixel_weighted_crop_pct": 21.7122,
+        "delta_per_image_pp": -22.3689
+      }
+    },
+    "clean_train_cropped_rgb_mean": 0.2515,
+    "clean_train_cropped_rgb_std": 0.1931
+  },
+  "phash_near_duplicate_audit": {
+    "synth_vs_train_overall": {
+      "total_queries": 3874,
+      "d_le_0_any": 1737,
+      "d_le_0_any_pct": 44.84,
+      "d_le_0_same_class": 1737,
+      "d_le_0_same_class_pct": 44.84,
+      "d_le_2_any": 2948,
+      "d_le_2_any_pct": 76.1,
+      "d_le_2_same_class": 2947,
+      "d_le_2_same_class_pct": 76.07,
+      "d_le_4_any": 3364,
+      "d_le_4_any_pct": 86.84,
+      "d_le_4_same_class": 3363,
+      "d_le_4_same_class_pct": 86.81,
+      "d_le_6_any": 3638,
+      "d_le_6_any_pct": 93.91,
+      "d_le_6_same_class": 3634,
+      "d_le_6_same_class_pct": 93.8,
+      "d_le_8_any": 3776,
+      "d_le_8_any_pct": 97.47,
+      "d_le_8_same_class": 3766,
+      "d_le_8_same_class_pct": 97.21,
+      "d_le_10_any": 3851,
+      "d_le_10_any_pct": 99.41,
+      "d_le_10_same_class": 3841,
+      "d_le_10_same_class_pct": 99.15
+    },
+    "train_with_synth_match": {
+      "total_queries": 5505,
+      "d_le_0_any": 674,
+      "d_le_0_any_pct": 12.24,
+      "d_le_0_same_class": 674,
+      "d_le_0_same_class_pct": 12.24,
+      "d_le_2_any": 905,
+      "d_le_2_any_pct": 16.44,
+      "d_le_2_same_class": 905,
+      "d_le_2_same_class_pct": 16.44,
+      "d_le_4_any": 1110,
+      "d_le_4_any_pct": 20.16,
+      "d_le_4_same_class": 1101,
+      "d_le_4_same_class_pct": 20.0,
+      "d_le_6_any": 1455,
+      "d_le_6_any_pct": 26.43,
+      "d_le_6_same_class": 1402,
+      "d_le_6_same_class_pct": 25.47,
+      "d_le_8_any": 2105,
+      "d_le_8_any_pct": 38.24,
+      "d_le_8_same_class": 1901,
+      "d_le_8_same_class_pct": 34.53,
+      "d_le_10_any": 3256,
+      "d_le_10_any_pct": 59.15,
+      "d_le_10_same_class": 2775,
+      "d_le_10_same_class_pct": 50.41
+    },
+    "synth_vs_test_overall": {
+      "total_queries": 3874,
+      "d_le_0_any": 183,
+      "d_le_0_any_pct": 4.72,
+      "d_le_0_same_class": 183,
+      "d_le_0_same_class_pct": 4.72,
+      "d_le_2_any": 428,
+      "d_le_2_any_pct": 11.05,
+      "d_le_2_same_class": 428,
+      "d_le_2_same_class_pct": 11.05,
+      "d_le_4_any": 659,
+      "d_le_4_any_pct": 17.01,
+      "d_le_4_same_class": 657,
+      "d_le_4_same_class_pct": 16.96,
+      "d_le_6_any": 1003,
+      "d_le_6_any_pct": 25.89,
+      "d_le_6_same_class": 964,
+      "d_le_6_same_class_pct": 24.88,
+      "d_le_8_any": 1576,
+      "d_le_8_any_pct": 40.68,
+      "d_le_8_same_class": 1431,
+      "d_le_8_same_class_pct": 36.94,
+      "d_le_10_any": 2298,
+      "d_le_10_any_pct": 59.32,
+      "d_le_10_same_class": 1995,
+      "d_le_10_same_class_pct": 51.5
+    },
+    "test_vs_train_clean": {
+      "total_queries": 1092,
+      "d_le_0_any": 200,
+      "d_le_0_any_pct": 18.32,
+      "d_le_0_same_class": 200,
+      "d_le_0_same_class_pct": 18.32,
+      "d_le_2_any": 327,
+      "d_le_2_any_pct": 29.95,
+      "d_le_2_same_class": 327,
+      "d_le_2_same_class_pct": 29.95,
+      "d_le_4_any": 499,
+      "d_le_4_any_pct": 45.7,
+      "d_le_4_same_class": 497,
+      "d_le_4_same_class_pct": 45.51,
+      "d_le_6_any": 724,
+      "d_le_6_any_pct": 66.3,
+      "d_le_6_same_class": 708,
+      "d_le_6_same_class_pct": 64.84,
+      "d_le_8_any": 927,
+      "d_le_8_any_pct": 84.89,
+      "d_le_8_same_class": 909,
+      "d_le_8_same_class_pct": 83.24,
+      "d_le_10_any": 1045,
+      "d_le_10_any_pct": 95.7,
+      "d_le_10_same_class": 1019,
+      "d_le_10_same_class_pct": 93.32
+    },
+    "synth_vs_train_by_degradation": {
+      "blurred": {
+        "total_queries": 1638,
+        "d_le_0_any": 1066,
+        "d_le_0_any_pct": 65.08,
+        "d_le_0_same_class": 1066,
+        "d_le_0_same_class_pct": 65.08,
+        "d_le_2_any": 1560,
+        "d_le_2_any_pct": 95.24,
+        "d_le_2_same_class": 1560,
+        "d_le_2_same_class_pct": 95.24,
+        "d_le_4_any": 1621,
+        "d_le_4_any_pct": 98.96,
+        "d_le_4_same_class": 1621,
+        "d_le_4_same_class_pct": 98.96,
+        "d_le_6_any": 1636,
+        "d_le_6_any_pct": 99.88,
+        "d_le_6_same_class": 1636,
+        "d_le_6_same_class_pct": 99.88,
+        "d_le_8_any": 1638,
+        "d_le_8_any_pct": 100.0,
+        "d_le_8_same_class": 1638,
+        "d_le_8_same_class_pct": 100.0,
+        "d_le_10_any": 1638,
+        "d_le_10_any_pct": 100.0,
+        "d_le_10_same_class": 1638,
+        "d_le_10_same_class_pct": 100.0
+      },
+      "noisy": {
+        "total_queries": 1677,
+        "d_le_0_any": 651,
+        "d_le_0_any_pct": 38.82,
+        "d_le_0_same_class": 651,
+        "d_le_0_same_class_pct": 38.82,
+        "d_le_2_any": 1252,
+        "d_le_2_any_pct": 74.66,
+        "d_le_2_same_class": 1252,
+        "d_le_2_same_class_pct": 74.66,
+        "d_le_4_any": 1475,
+        "d_le_4_any_pct": 87.95,
+        "d_le_4_same_class": 1475,
+        "d_le_4_same_class_pct": 87.95,
+        "d_le_6_any": 1599,
+        "d_le_6_any_pct": 95.35,
+        "d_le_6_same_class": 1599,
+        "d_le_6_same_class_pct": 95.35,
+        "d_le_8_any": 1646,
+        "d_le_8_any_pct": 98.15,
+        "d_le_8_same_class": 1645,
+        "d_le_8_same_class_pct": 98.09,
+        "d_le_10_any": 1672,
+        "d_le_10_any_pct": 99.7,
+        "d_le_10_same_class": 1670,
+        "d_le_10_same_class_pct": 99.58
+      },
+      "motion": {
+        "total_queries": 559,
+        "d_le_0_any": 20,
+        "d_le_0_any_pct": 3.58,
+        "d_le_0_same_class": 20,
+        "d_le_0_same_class_pct": 3.58,
+        "d_le_2_any": 136,
+        "d_le_2_any_pct": 24.33,
+        "d_le_2_same_class": 135,
+        "d_le_2_same_class_pct": 24.15,
+        "d_le_4_any": 268,
+        "d_le_4_any_pct": 47.94,
+        "d_le_4_same_class": 267,
+        "d_le_4_same_class_pct": 47.76,
+        "d_le_6_any": 403,
+        "d_le_6_any_pct": 72.09,
+        "d_le_6_same_class": 399,
+        "d_le_6_same_class_pct": 71.38,
+        "d_le_8_any": 492,
+        "d_le_8_any_pct": 88.01,
+        "d_le_8_same_class": 483,
+        "d_le_8_same_class_pct": 86.4,
+        "d_le_10_any": 541,
+        "d_le_10_any_pct": 96.78,
+        "d_le_10_same_class": 533,
+        "d_le_10_same_class_pct": 95.35
+      }
+    }
+  },
+  "resolution_and_size_profile": {
+    "unique_resolutions_count": 1,
+    "top_5_resolutions": [
+      {
+        "width": 224,
+        "height": 224,
+        "count": 10471
+      }
+    ],
+    "file_bytes_min": 3266,
+    "file_bytes_median": 8292.0,
+    "file_bytes_p95": 43851.5,
+    "file_bytes_max": 50863,
+    "total_unique_mb": 128.93
+  }
+}

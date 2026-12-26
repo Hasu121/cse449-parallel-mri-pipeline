@@ -1,0 +1,20 @@
+﻿# Raw dataset & large caches
+data/raw/
+*.npy
+
+# Model weights (exceed GitHub's 100 MB limit)
+results/checkpoints/
+*.pt
+*.pth
+
+# Compiled C++ binaries
+cpp/*.exe
+*.exe
+*.o
+
+# Python & IDE artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.vscode/
