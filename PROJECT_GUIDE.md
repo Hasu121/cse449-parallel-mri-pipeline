@@ -100,7 +100,3 @@ Two thirds of the test images closely resemble a training image, and there is no
 
 <details><summary>7. What does the tuner still get wrong?</summary>
 Its memory limit is slightly too strict: it allowed 5 workers when 6 ran, which cost up to 21% (report, Section 5.3). It also treats the stages as independent.</details>
-
-## 7. How AI was used
-
-Gemini (through Antigravity) wrote most of the first version. Claude re-tested it, corrected errors, added Stages 8 and 9, and drafted the current report, slides script and this guide. The session audits in `audits/` record what was done. The group is responsible for the content and must be able to explain it.

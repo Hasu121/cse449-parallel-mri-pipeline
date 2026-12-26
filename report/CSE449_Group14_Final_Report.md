@@ -271,12 +271,6 @@ There is no single best worker count. With light preprocessing one worker alread
 
 ---
 
-## Use of AI Tools
-
-AI use was suggested by our course faculty. Gemini (through Antigravity) wrote most of the first version of the code and report. Claude re-tested the results, corrected errors, added the Session 8 and 9 experiments and drafted this version. The records are in the `audits/` folder.
-
----
-
 ## References (APA 7th Edition)
 
 Abnar, S., & Zuidema, W. (2020). Quantifying attention flow in transformers. *Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics*, 4190–4197. https://doi.org/10.18653/v1/2020.acl-main.385
