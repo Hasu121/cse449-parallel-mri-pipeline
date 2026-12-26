@@ -11,7 +11,7 @@
 
 A systematic four-level parallelism study on a single hybrid Windows 11 workstation (Intel Core i7-13700H 6P+8E/20T, 32 GB RAM, NVIDIA RTX 4060 Laptop 8 GB WDDM), using 4-class brain tumor MRI classification (`ResNet-50`, `ViT-B/16`) and segmentation (`UNet2D`, systems workload) to measure **where parallelism helps, where it stalls, and how to predict the right worker count**.
 
-> **Start here:** Read the [Final Technical Report](report/CSE449_Group14_Final_Report.md). Every reported number is traced programmatically in [Master Traceability Tables](report/MASTER_TRACEABILITY_TABLES.md). New to the codebase? See [PROJECT_GUIDE.md](PROJECT_GUIDE.md) and the re-test audits ([Session 8](audits/SESSION_08_AUDIT.md), [Session 9](audits/SESSION_09_AUDIT.md)).
+> **Start here:** Open the pre-executed [Walkthrough Notebook (`CSE449_Group14_Walkthrough.ipynb`)](CSE449_Group14_Walkthrough.ipynb) (renders inline on GitHub with real `src/` code, EDA, MRI crops, plots, and Grad-CAM) or read the [Final Technical Report](report/CSE449_Group14_Final_Report.md). Every reported number is traced programmatically in [Master Traceability Tables](report/MASTER_TRACEABILITY_TABLES.md). New to the codebase? See [PROJECT_GUIDE.md](PROJECT_GUIDE.md) and the re-test audits ([Session 8](audits/SESSION_08_AUDIT.md), [Session 9](audits/SESSION_09_AUDIT.md)).
 
 ![CPU scaling and heavy-denoising pipeline throughput](figures/stage8_systems.svg)
 
