@@ -3,7 +3,8 @@
    and `report/CSE449_Group14_Presentation_Script.md` exist and are non-empty.
 2. Verifies every `figures/*.svg` path referenced in the report and presentation resolves on disk.
 3. Enforces anti-drift hygiene: zero banned/stale numbers (`7,450`, `39.5%`, `39.2%`, `453.4`,
-   `Tesla T4`) appear in the final report or presentation script.
+   `Tesla T4`) appear in the final report or presentation script. `Tesla T4` is allowed only inside
+   the supplementary two-GPU section and slide, so cloud results stay apart from the laptop study.
 """
 
 from __future__ import annotations
@@ -20,6 +21,10 @@ FINAL_MD = REPORT_DIR / "CSE449_Group14_Final_Report.md"
 SLIDES_MD = REPORT_DIR / "CSE449_Group14_Presentation_Script.md"
 
 BANNED_STALE_TOKENS = ["7,450", "7450", "39.5%", "39.2%", "453.4", "Tesla T4"]
+SUPPLEMENT = {
+    FINAL_MD: re.compile(r"^## 9\. Supplementary Experiment.*?(?=^## )", re.M | re.S),
+    SLIDES_MD: re.compile(r"^### Slide 12: Supplementary.*?(?=^### )", re.M | re.S),
+}
 
 
 def test_stage6_deliverables_exist_and_nonempty() -> None:
@@ -50,5 +55,10 @@ def test_all_referenced_svgs_resolve_on_disk() -> None:
 def test_zero_banned_or_stale_numbers_in_final_deliverables() -> None:
     for doc in (TRACE_MD, FINAL_MD, SLIDES_MD):
         text = doc.read_text(encoding="utf-8")
+        outside = text
+        if doc in SUPPLEMENT:
+            outside, n = SUPPLEMENT[doc].subn("", text)
+            assert n == 1, f"Expected one supplementary section in {doc.name}, found {n}"
         for tok in BANNED_STALE_TOKENS:
+            text = outside if tok == "Tesla T4" else text
             assert tok not in text, f"Stale/banned token {tok!r} found in {doc.name}!"

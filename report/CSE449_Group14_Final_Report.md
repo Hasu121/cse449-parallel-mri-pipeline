@@ -3,7 +3,7 @@
 **Course:** CSE 449, Parallel and Distributed Computing
 **Group 14:** Hasnain Ashraf (`24241162`), Shahed Parvez Kallol (`23101263`)
 **Date:** December 2026
-**Data for every number:** [MASTER_TRACEABILITY_TABLES.md](MASTER_TRACEABILITY_TABLES.md)
+**Data for every number:** [MASTER_TRACEABILITY_TABLES.md](MASTER_TRACEABILITY_TABLES.md); Section 9 uses [its own data file](../results/external_t4x2/ddp_scaling_power.csv)
 
 ---
 
@@ -13,7 +13,7 @@ Adding workers to a deep learning pipeline helps only while the stage being para
 
 **CPU:** preprocessing reaches 7,730 images/s with 20 processes. Python threads lose 38% of their speed between 6 and 12 workers, and most of it returns when they are kept on performance cores. **Pipeline:** one worker is enough to feed the GPU when preprocessing is light. When it is heavy, ResNet-50 needs 8 or more. PyTorch's `DataLoader` runs out of memory at 12 workers on this machine because every worker loads CUDA; our shared-memory ring buffer runs with 20 and, on the heaviest workload, is 47% faster than the best `DataLoader` setting that ran. **GPU:** FP16 gives 2.5 to 2.9 times the speed of FP32 with matching predictions on at least 1,091 of 1,092 test images. **Prediction:** a simple model of stage speeds picked a worker count within 1.4% of the best in the four of six heavy cases where its choice could run. With a memory limit added, its choice ran in every case of a new workload, at a cost of up to 21% of the speed.
 
-For the models themselves, ViT-B/16 is much more robust to noise than ResNet-50 (43 points of Macro-F1 on the same unseen images) but 2.6 times slower. A cascade of the two runs 2.5 times faster than ViT-B/16 on clean images. We also list which of our first conclusions changed when we re-tested them.
+For the models themselves, ViT-B/16 is much more robust to noise than ResNet-50 (43 points of Macro-F1 on the same unseen images) but 2.6 times slower. A cascade of the two runs 2.5 times faster than ViT-B/16 on clean images. We also list which of our first conclusions changed when we re-tested them. A separate cloud experiment (Section 9) adds a second GPU, which made training 1.71 to 1.92 times faster.
 
 ---
 
@@ -40,7 +40,7 @@ Brain tumor MRI classification is the workload. The subject is parallelism, whic
 | :--- | :--- | :--- |
 | Amdahl (1967); Gustafson (1988); Karp & Flatt (1990) | Strong scaling, weak scaling, measured serial fraction | Analysis of CPU scaling |
 | Mohan et al. (2021) | Data stalls in training pipelines, by storage tier | Separate disk, page-cache and RAM measurements |
-| Bahbouh & Ahmad (2025) | NNoPP, a framework that scores parallel ML on seven criteria, not only speed. It defines RUE and ET_slope | We compute both metrics (Section 4.5) and also report failures, start-up cost and memory |
+| Bahbouh & Ahmad (2025) | NNoPP, a framework that scores parallel ML on seven criteria, not only speed. It defines RUE, ET_slope, PPSE and MBEPR | We compute RUE and ET_slope on the laptop (Section 4.5), PPSE and an estimate of MBEPR on two cloud GPUs (Section 9), and also report failures, start-up cost and memory |
 | Micikevicius et al. (2018) | Mixed-precision training | FP16 speed and prediction agreement |
 | He et al. (2016); Dosovitskiy et al. (2021); Ronneberger et al. (2015) | ResNet, ViT, U-Net | Three workloads with different GPU cost |
 | Selvaraju et al. (2017); Abnar & Zuidema (2020) | Grad-CAM, Attention Rollout | Visual checks of model focus |
@@ -140,7 +140,7 @@ Threads scale worst, as Section 4.1 suggests. The metric shares a weakness with 
 - **FP16 is faster but uses a smaller share of its peak.** The peak is four times higher, while the speed rises only 2.5 to 2.6 times. RUE compute should not be compared across precisions as if higher were always better.
 - **High memory use is not always good.** The paper treats a higher RUE as better. Three U-Net processes reach 97% of GPU memory, and throughput is 32% lower than with one.
 
-We did not compute the paper's PPSE and MBEPR, which need power and memory-bandwidth measurements across several nodes.
+The paper's PPSE and MBEPR compare several GPUs with one, so they cannot be computed on this laptop. Section 9 reports them for two cloud GPUs.
 
 ## 5. Predicting the Best Worker Count
 
@@ -256,7 +256,7 @@ Pinning threads to P-cores was re-tested and **confirmed**.
 
 ## 8. Limitations
 
-1. **One laptop.** Windows process start-up, memory limits and laptop cooling shape these results. Linux servers may behave differently.
+1. **One laptop.** All results outside Section 9 come from one machine. Windows process start-up, memory limits and laptop cooling shape these results. Linux servers may behave differently.
 2. **No external medical data.** The common public alternatives overlap with this dataset. High accuracy here does not show that a model would work in a hospital.
 3. **Test images resemble training images.** The strict subset reduces this problem but has only 368 images.
 4. **No segmentation accuracy.** U-Net was not trained, so we report no Dice or IoU. Swin-UNet, planned in the proposal, was not run.
@@ -265,9 +265,34 @@ Pinning threads to P-cores was re-tested and **confirmed**.
 
 **Next steps:** make the tuner's memory limit less strict, and make the ring write directly into pinned memory.
 
-## 9. Conclusion
+## 9. Supplementary Experiment: A Second GPU
 
-There is no single best worker count. With light preprocessing one worker already feeds the GPU, and for a small job no workers is fastest. With heavy preprocessing the best count rises to 8 or more, and a simple model of stage speeds predicts it well as long as memory allows. On Windows, what each worker loads matters as much as how many there are: our CUDA-free ring buffer ran at 20 workers, where the standard loader failed at 12 and sometimes at 8. FP16 was the largest single GPU gain, and we found no meaningful accuracy cost.
+The laptop has one GPU, so we ran a separate test on Kaggle with two Tesla T4 GPUs. **The hardware and software differ from the main study, so these numbers must not be compared with the laptop results.**
+
+**Method.** PyTorch DistributedDataParallel (DDP) gives each GPU a copy of the model and its own images, and averages the gradients after every backward pass. We timed 60 training steps after 20 warm-up steps, in FP16, on a fixed random subset of 2,048 training images held in memory. Each of the 8 settings ran 3 times in random order, and all 24 runs finished. We report medians. Power is the total for the GPUs in use, read with `nvidia-smi`.
+
+- **Strong scaling:** the total batch stays at 64 (one GPU with 64, or two with 32 each).
+- **Weak scaling:** each GPU keeps a batch of 32.
+
+| Model | Scaling | One GPU, images/s | Two GPUs, images/s | Speedup | Efficiency | PPSE | MBEPR (estimate) |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ResNet-50 | Strong | 315.1 | 538.6 | 1.71× | 85% | 0.86 | 0.47 |
+| ResNet-50 | Weak | 295.1 | 538.6 | 1.83× | 91% | 0.92 | 0.48 |
+| ViT-B/16 | Strong | 98.2 | 178.6 | 1.82× | 91% | 0.91 | 0.52 |
+| ViT-B/16 | Weak | 92.9 | 178.6 | 1.92× | 96% | 0.96 | 0.50 |
+
+- **Sharing gradients explains much of the lost speed.** We measured it by repeating the two-GPU runs with sharing turned off. It takes 7.0% of each step for ResNet-50 and 6.3% for ViT-B/16. ViT-B/16 shares about 3.6 times as many gradients, but its steps are also about 3 times longer.
+- **Strong scaling looks lower because its baseline is faster.** One GPU processes 6 to 7% more images per second with a batch of 64 than with 32.
+- **The second GPU costs slightly more power than the speed it adds.** PPSE is speedup divided by the increase in power. Power doubled from about 67 to 133 W, so PPSE is below 1. The paper reports 1.02 for two T4 GPUs with a different model.
+- **MBEPR says little here.** It divides bandwidth per GPU by total power, so two equally busy GPUs always give about 0.5. We also estimate it from memory utilisation, because we had no direct bandwidth counter.
+
+**Heat affects these speedups.** The GPUs reached 82 °C and clock speeds fell. The first one-GPU run at batch 64 was the fastest for both models. Against those fastest runs, strong scaling would be 1.62× for ResNet-50 and 1.72× for ViT-B/16. With sharing turned off, ViT-B/16 even reached 2.05× in weak scaling. More than 2× is not expected from two equal GPUs, so the one-GPU baseline was probably slowed by heat. For the same reason we do not claim that one model scales better than the other.
+
+**Limits.** This is one cloud machine, two GPUs and three repeats. We measured speed only and did not test whether training on two GPUs reaches the same accuracy as on one. The full set was run twice because the raw file of the first session was lost. We report the second run. Its speeds were 3 to 10% lower than in the first, and each speedup changed by no more than about 0.06.
+
+## 10. Conclusion
+
+There is no single best worker count. With light preprocessing one worker already feeds the GPU, and for a small job no workers is fastest. With heavy preprocessing the best count rises to 8 or more, and a simple model of stage speeds predicts it well as long as memory allows. On Windows, what each worker loads matters as much as how many there are: our CUDA-free ring buffer ran at 20 workers, where the standard loader failed at 12 and sometimes at 8. FP16 was the largest single GPU gain, and we found no meaningful accuracy cost. In a separate cloud test, a second GPU gave most, but not all, of the ideal doubling in training speed.
 
 ---
 

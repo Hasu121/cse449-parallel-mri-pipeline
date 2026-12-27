@@ -53,6 +53,8 @@ Without workers the times add up: 1 / speed = 1 / CPU rate + 1 / GPU rate. *Try 
 | ET_slope | slope of efficiency per doubling of workers | processes −14.1, threads −21.8 (up to 8 workers) |
 | RUE (compute) | achieved FLOP/s / peak FLOP/s | ResNet-50, FP16: 925 × 8.17 billion = 7.6 of 63.4 TFLOPS, so 12% |
 | RUE (memory) | peak memory used / total memory | U-Net, 3 processes: 97% |
+| PPSE | speedup / increase in power | ResNet-50, two T4 GPUs, strong scaling: 1.71 / 1.98 = 0.86 |
+| MBEPR | increase in bandwidth per GPU / increase in total power | about 0.5 for any two equally busy GPUs |
 | p99 latency | 99% of batches finish within this time | U-Net, 3 processes: 3.2 s |
 
 **Notes on Bahbouh and Ahmad (2025), which you may be asked about.**

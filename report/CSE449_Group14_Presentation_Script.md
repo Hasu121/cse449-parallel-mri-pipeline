@@ -2,7 +2,7 @@
 
 **Title:** Four Levels of Parallelism in a Brain Tumor MRI Pipeline on One Windows Workstation
 **Presenters:** Hasnain Ashraf (`24241162`), Shahed Parvez Kallol (`23101263`)
-**Length:** 12 slides, about 12 minutes, plus questions
+**Length:** 13 slides, about 13 minutes, plus questions
 
 ---
 
@@ -79,11 +79,19 @@
 - Corrupted: 455 images/s, about 3 points below ViT-B/16
 - **Say:** "The cascade gives most of ViT's robustness at higher speed. These speeds are measured, and the threshold was not chosen on test data."
 
-### Slide 12: What we learned
+### Slide 12: Supplementary, a second GPU
+- Separate test on Kaggle with two Tesla T4 GPUs; not compared with the laptop
+- Speedup 1.71 to 1.83× for ResNet-50, 1.82 to 1.92× for ViT-B/16
+- Sharing gradients takes 6 to 7% of each step
+- Power doubles, so PPSE is 0.86 to 0.96
+- Heat slowed some one-GPU runs, so the speedups may be slightly high
+- **Say:** "Our laptop has one GPU, so we tested a second one on Kaggle. Two GPUs train almost twice as fast, but not quite, partly because they must share gradients at every step. This measures speed only, not accuracy, and the hardware is different, so we keep it apart from our main results."
+
+### Slide 13: What we learned
 - No single best worker count
 - What a worker loads limits how many can run
 - Re-testing changed several of our first conclusions
-- Limits: one laptop, no external medical data, no segmentation accuracy
+- Limits: main study on one laptop, no external medical data, no segmentation accuracy
 - **Say:** "The right amount of parallelism depends on the workload, the job size and memory. And checking our own results was worth it. Thank you."
 
 ---
@@ -98,7 +106,9 @@
 6. **Why is C++ slower than Python here?** Python calls OpenCV, which is highly optimised. Our C++ uses a simple image decoder. It scales well but starts from a slower base.
 7. **What are RUE and ET_slope?** RUE is the share of the GPU's peak speed or memory in use. ET_slope is how fast efficiency falls each time workers double: about −14 points for processes and −22 for threads. We checked our ET_slope code against the example in the paper.
 8. **Why no segmentation scores?** This dataset has no tumor masks. U-Net is a speed workload only.
-9. **Why is ViT more robust?** We measured that it is, not why. The two models differ in pretraining as well as architecture.
+9. **Why is the two-GPU speedup not 2×?** The GPUs average their gradients after every step, which takes 6 to 7% of the time. In strong scaling, the one-GPU baseline also uses a larger, more efficient batch.
+10. **What is PPSE?** Speedup divided by the increase in power. Below 1 means the second GPU added slightly more power than speed.
+11. **Why is ViT more robust?** We measured that it is, not why. The two models differ in pretraining as well as architecture.
 
 ---
 
