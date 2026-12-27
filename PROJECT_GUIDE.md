@@ -41,7 +41,7 @@ Without workers the times add up: 1 / speed = 1 / CPU rate + 1 / GPU rate. *Try 
 
 **FP16.** Numbers use 16 bits instead of 32, so the GPU's tensor cores can be used and less data moves. We got 2.5 to 2.9 times the speed.
 
-**Fair testing.** Discard the warm-up, wait for the GPU before reading the clock, repeat, randomise the order, and compare with the best simple alternative. Several of our first results were wrong because one of these was missing (report, Section 7).
+**Fair testing.** Discard the warm-up, wait for the GPU before reading the clock, repeat, randomise the order, and compare with the best simple alternative. Several of our first results were wrong because one of these was missing.
 
 ## 4. Metrics, with worked examples
 
@@ -101,4 +101,4 @@ Each model was scored on different images. A fair comparison uses the same image
 Two thirds of the test images closely resemble a training image, and there is no data from another source.</details>
 
 <details><summary>7. What does the tuner still get wrong?</summary>
-Its memory limit is slightly too strict: it allowed 5 workers when 6 ran, which cost up to 21% (report, Section 5.3). It also treats the stages as independent.</details>
+Its memory limit is slightly too strict: it allowed 5 workers when 6 ran, which cost up to 21%. It also treats the stages as independent.</details>

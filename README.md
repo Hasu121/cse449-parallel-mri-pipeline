@@ -16,9 +16,8 @@ Adding workers to a deep learning pipeline helps only while the stage being para
 | :--- | :--- |
 | [Walkthrough notebook](CSE449_Group14_Walkthrough.ipynb) | The whole project in one place, already run: data, code, plots and results |
 | [Two-GPU notebook](kaggle/CSE449_Group14_T4x2_DDP_executed.ipynb) | The Kaggle experiment, already run |
-| [Final report](report/CSE449_Group14_Final_Report.md) | Method, results, corrections and limits |
 | [Study guide](PROJECT_GUIDE.md) | The concepts and metrics explained with examples |
-| [Data tables](report/MASTER_TRACEABILITY_TABLES.md) | Laptop results traced to their source files |
+| [Measurements](results) | The CSV and JSON files behind every result |
 
 ## Main results
 
@@ -55,8 +54,7 @@ PPSE is speedup divided by the increase in power (Bahbouh & Ahmad, 2025). GPU he
 ├── kaggle/     # Two-GPU experiment: executed notebook, blank notebook, code, guide
 ├── data/       # Image list and data splits (the images are not included)
 ├── results/    # Measurements as CSV and JSON; external_t4x2/ holds the Kaggle data
-├── figures/    # Plots
-└── report/     # Final report, data tables, presentation script
+└── figures/    # Plots
 ```
 
 ## Run it yourself
@@ -90,11 +88,9 @@ Scripts add to the files in `results/` and skip runs that are already there. Run
 ## Limits
 
 - **One laptop and one cloud machine.** Windows start-up costs, memory limits and cooling shape the laptop results.
-- **No external medical data.** 66.3% of the test images closely resemble a training image, so high accuracy here does not show that a model would work in a hospital. The report also gives results for 368 test images with no close match.
+- **No external medical data.** 66.3% of the test images closely resemble a training image, so high accuracy here does not show that a model would work in a hospital. On the 368 test images with no close match, Macro-F1 is 99.1 for ResNet-50 and 97.9 for ViT-B/16.
 - **No segmentation scores.** The dataset has no tumor masks, so U-Net is used only to measure speed. Swin-UNet was not run.
 - **The two-GPU test measures speed only,** not accuracy.
-
-The full list is in [Section 8 of the report](report/CSE449_Group14_Final_Report.md#8-limitations).
 
 ## Main references
 

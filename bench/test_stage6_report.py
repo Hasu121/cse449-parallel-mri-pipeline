@@ -12,6 +12,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+import pytest
+
 WORKSPACE_ROOT = Path(__file__).resolve().parents[1]
 REPORT_DIR = WORKSPACE_ROOT / "report"
 FIG_DIR = WORKSPACE_ROOT / "figures"
@@ -19,6 +21,8 @@ FIG_DIR = WORKSPACE_ROOT / "figures"
 TRACE_MD = REPORT_DIR / "MASTER_TRACEABILITY_TABLES.md"
 FINAL_MD = REPORT_DIR / "CSE449_Group14_Final_Report.md"
 SLIDES_MD = REPORT_DIR / "CSE449_Group14_Presentation_Script.md"
+
+pytestmark = pytest.mark.skipif(not REPORT_DIR.is_dir(), reason="report is submitted separately")
 
 BANNED_STALE_TOKENS = ["7,450", "7450", "39.5%", "39.2%", "453.4", "Tesla T4"]
 SUPPLEMENT = {
