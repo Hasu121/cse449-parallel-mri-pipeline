@@ -14,6 +14,8 @@ Adding workers to a deep learning pipeline helps only while the stage being para
 
 | | |
 | :--- | :--- |
+| [Final report (PDF)](submission/CSE449_Group14_Final_Report.pdf) | Methods, results, corrections and limits |
+| [Presentation](submission/CSE449_Group14_Presentation.pptx) | 13 slides with speaker notes |
 | [Walkthrough notebook](CSE449_Group14_Walkthrough.ipynb) | The whole project in one place, already run: data, code, plots and results |
 | [Two-GPU notebook](kaggle/CSE449_Group14_T4x2_DDP_executed.ipynb) | The Kaggle experiment, already run |
 | [Study guide](PROJECT_GUIDE.md) | The concepts and metrics explained with examples |
@@ -54,7 +56,8 @@ PPSE is speedup divided by the increase in power (Bahbouh & Ahmad, 2025). GPU he
 ├── kaggle/     # Two-GPU experiment: executed notebook, blank notebook, code, guide
 ├── data/       # Image list and data splits (the images are not included)
 ├── results/    # Measurements as CSV and JSON; external_t4x2/ holds the Kaggle data
-└── figures/    # Plots
+├── figures/    # Plots
+└── submission/ # Final report (PDF) and presentation
 ```
 
 ## Run it yourself

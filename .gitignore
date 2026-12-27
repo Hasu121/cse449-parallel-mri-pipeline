@@ -20,4 +20,6 @@ __pycache__/
 .vscode/
 
 # Submitted separately, not part of the repo
-submission/
+submission/*
+!submission/CSE449_Group14_Final_Report.pdf
+!submission/CSE449_Group14_Presentation.pptx
