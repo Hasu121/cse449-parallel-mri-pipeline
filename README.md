@@ -26,9 +26,9 @@ Adding workers to a deep learning pipeline helps only while the stage being para
 | Level | What we compared | What we found |
 | :--- | :--- | :--- |
 | **L1: CPU** | Serial, threads, processes, C++/OpenMP | Threads are best up to 6 workers, then lose 38% by 12. Processes scale to 20 workers (7,730 images/s). |
-| **L2: Pipeline** | Sequential, PyTorch `DataLoader`, our shared-memory ring buffer | One worker is enough for light preprocessing. With heavy denoising, our ring runs at 20 workers and is 47% faster than the best `DataLoader` setting (459 against 313 images/s). |
-| **L3: GPU** | Batch size, FP32/FP16, transfer overlap, GPU preprocessing | FP16 is 2.5 to 2.9 times faster than FP32, with matching predictions on at least 1,091 of 1,092 test images. |
-| **L4: Concurrency** | Several models on one GPU, as processes or streams | Helps mainly at batch size 1. Three U-Net processes near the memory limit fall from 170 to 118 images/s. |
+| **L2: Pipeline** | Sequential, PyTorch `DataLoader`, our shared-memory ring buffer | One worker is enough for light preprocessing. With heavy denoising, our ring runs at 20 workers and is 47% faster than the best `DataLoader` setting (459 against 313 images/s). With 8 workers each, they are about equal. |
+| **L3: GPU** | Batch size, FP32/FP16, transfer overlap, GPU preprocessing | FP16 is 2.25 to 2.9 times faster than FP32 at batch sizes 32 and 64, with matching predictions on at least 1,091 of 1,092 test images. |
+| **L4: Concurrency** | Several models on one GPU, as processes or streams | Helps mainly at batch size 1. Going from one U-Net process to three, near the memory limit, speed falls from 172 to 118 images/s. |
 
 - **Predicting the worker count:** our auto-tuner was within 1.4% of the best in 4 of 6 heavy cases. Its other two choices could not run. With a memory limit added, every choice ran on a new workload, at a cost of up to 21% of the speed.
 - **Speed against robustness:** on the same unseen noisy images, ViT-B/16 beats ResNet-50 by 43.2 Macro-F1 points but is 2.6 times slower. A cascade of the two reaches 874 images/s on clean images, 2.5 times faster than ViT-B/16.
@@ -81,14 +81,15 @@ python bench/stage2_pipeline.py     # L2: pipeline
 python bench/stage3_gpu.py          # L3: GPU
 python bench/stage3_concurrency.py  # L4: concurrency
 ```
-Scripts add to the files in `results/` and skip runs that are already there. Run one at a time, on mains power.
+**Our finished results are included, and the scripts skip runs that are already there, so these commands measure nothing new at first.** To measure your own machine, work in a separate copy of the repository and move the matching files (for example `results/stage1_cpu.csv`) out of `results/` first. Do not mix your rows with ours. Run one script at a time, on mains power.
 
 **5. Two-GPU experiment.** This runs on Kaggle, not on the laptop. Follow [kaggle/GUIDE.md](kaggle/GUIDE.md).
 
 ## Limits
 
 - **One laptop and one cloud machine.** Windows start-up costs, memory limits and cooling shape the laptop results.
-- **No external medical data.** 66.3% of the test images closely resemble a training image, so high accuracy here does not show that a model would work in a hospital. On the 368 test images with no close match, Macro-F1 is 99.1 for ResNet-50 and 97.9 for ViT-B/16.
+- **No external medical data.** 66.3% of the test images closely resemble a training image, so high accuracy here does not show that a model would work in a hospital. On a stricter set of 368 test images, Macro-F1 is 99.1 for ResNet-50 and 97.9 for ViT-B/16. That set depends on the similarity cut-off, and the images have no patient IDs, so some overlap may remain.
+- **Heat.** The laptop GPU passed 80 °C in 494 of 630 runs in the main tests, up to 91 °C.
 - **No segmentation scores.** The dataset has no tumor masks, so U-Net is used only to measure speed. Swin-UNet was not run.
 - **The two-GPU test measures speed only,** not accuracy.
 

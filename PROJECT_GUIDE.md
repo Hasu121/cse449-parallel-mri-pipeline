@@ -39,7 +39,7 @@ Without workers the times add up: 1 / speed = 1 / CPU rate + 1 / GPU rate. *Try 
 
 **Our ring buffer.** A fixed block of shared memory is cut into slots. A worker takes a free slot, fills it with a batch and announces it. The main program copies the batch out and frees the slot. If no slot is free the workers wait, which is called back-pressure. The workers never import PyTorch, so each one is small and starts quickly. That is why 20 of them fit.
 
-**FP16.** Numbers use 16 bits instead of 32, so the GPU's tensor cores can be used and less data moves. We got 2.5 to 2.9 times the speed.
+**FP16.** Numbers use 16 bits instead of 32, so the GPU's tensor cores can be used and less data moves. We got 2.5 to 2.6 times the speed at batch 32, and 2.25 to 2.9 times at batch 64. Part of this is clock speed, because the GPU ran 5 to 18% slower in FP32.
 
 **Fair testing.** Discard the warm-up, wait for the GPU before reading the clock, repeat, randomise the order, and compare with the best simple alternative. Several of our first results were wrong because one of these was missing.
 
