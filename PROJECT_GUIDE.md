@@ -85,8 +85,8 @@ Answer aloud, then open the answer.
 <details><summary>1. Why is one worker enough for the original workload?</summary>
 One worker prepares about 1,500 images/s and ResNet-50 on this GPU handles about 900. The GPU is the slowest stage, so more workers cannot help.</details>
 
-<details><summary>2. Why does DataLoader fail at 12 workers when the ring runs at 20?</summary>
-Each DataLoader worker loads PyTorch and CUDA and reserves about 1 GB. Windows limits total reserved memory. Our ring workers load neither. The logged error is `WinError 1455`. When less memory was free, 8 workers failed too.</details>
+<details><summary>2. Why does DataLoader fail at 12 workers with denoising when the ring runs at 20?</summary>
+Each DataLoader worker loads PyTorch and CUDA and reserves about 1 GB. Windows limits total reserved memory. On light preprocessing, 24 of 27 DataLoader runs at 12 workers succeeded (failing only on U-Net at batch 32), but with denoising every 12-worker run failed. One of the two denoising experiments logged `WinError 1455`, the Windows out-of-memory error; the other recorded only "no progress for 300 s", so memory is the likely cause there. In one experiment 8 workers failed too, probably because less memory was free. Our ring workers load neither PyTorch nor CUDA.</details>
 
 <details><summary>3. Why can stream overlap give only about 5%?</summary>
 It hides the copy, and the copy is 1.6 ms of a 35 ms batch.</details>
