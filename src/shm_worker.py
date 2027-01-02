@@ -17,7 +17,7 @@ os.environ.setdefault("MKL_NUM_THREADS", "1")
 
 import numpy as np
 
-from src.denoise import DENOISE_LEVELS, preprocess_with_denoise
+from src.denoise import preprocess_with_denoise
 from src.preprocess import (
     CROP_SIZE,
     apply_process_affinity,
@@ -40,6 +40,8 @@ def shm_ring_producer_loop(
     steady_gate_event: Any,
     stop_event: Any,
     queue_timeout_s: float = 10.0,
+    start_barrier: Any = None,
+    warm_path: str = "",
 ) -> None:
     """Producer worker loop attaching to `SharedMemory` by string `name` only."""
     enforce_single_thread()
@@ -63,6 +65,11 @@ def shm_ring_producer_loop(
             dtype=np.int64,
             buffer=ids_shm.buf,
         )
+
+        if start_barrier is not None:  # every worker (and its OpenCL kernels) is ready before any task is taken
+            for _ in range(2):
+                preprocess_with_denoise(warm_path, storage_mode)
+            start_barrier.wait(timeout=120)
 
         poll_slice = 0.2
         while not stop_event.is_set():
@@ -117,7 +124,7 @@ def shm_ring_producer_loop(
             for pos, (item_id, path_str) in enumerate(items):
                 slot_tensor[pos] = (
                     preprocess_with_denoise(path_str, storage_mode)
-                    if storage_mode in DENOISE_LEVELS
+                    if storage_mode.startswith("denoise_")
                     else preprocess_file_path(path_str, unbuffered=unbuffered)
                 )
                 slot_ids[pos] = int(item_id)

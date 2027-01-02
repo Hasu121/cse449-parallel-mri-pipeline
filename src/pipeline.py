@@ -443,8 +443,15 @@ def run_custom_shm_ring_l2(
     queue_timeout_s: float = 10.0,
     collect_outputs: bool = False,
     max_batches: int | None = None,
+    worker_modes: Sequence[str] | None = None,
 ) -> dict[str, Any]:
-    """L2 Architecture 3: Custom bounded `SharedMemory` ring-buffer producer-consumer pipeline."""
+    """L2 Architecture 3: Custom bounded `SharedMemory` ring-buffer producer-consumer pipeline.
+
+    `worker_modes` gives each worker its own mode, e.g. CPU and integrated-GPU workers pulling
+    from the same queue, and makes all workers start together.
+    """
+    if worker_modes is not None and len(worker_modes) != n_workers:
+        raise ValueError("worker_modes needs one entry per worker")
     if n_workers < 1:
         raise ValueError("custom_shm_ring requires n_workers >= 1")
     if ring_slots < 2:
@@ -521,6 +528,7 @@ def run_custom_shm_ring_l2(
     for _ in range(n_workers):
         task_q.put(None)  # Deterministic sentinel per worker
 
+    start_barrier = ctx.Barrier(n_workers) if worker_modes is not None else None
     workers: list[mp.Process] = []
     for wid in range(n_workers):
         p = ctx.Process(
@@ -532,13 +540,15 @@ def run_custom_shm_ring_l2(
                 ids_shm_name,
                 ring_slots,
                 batch_size,
-                storage_mode,
+                worker_modes[wid] if worker_modes is not None else storage_mode,
                 task_q,
                 free_q,
                 ready_q,
                 steady_gate_event,
                 stop_event,
                 queue_timeout_s,
+                start_barrier,
+                target_items[0][1],
             ),
         )
         p.start()
